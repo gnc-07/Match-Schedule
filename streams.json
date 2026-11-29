@@ -24,256 +24,16 @@
   "start": null
  },
  {
-  "id": "agenda:reino-unido-x-alemanha:2026-11-26",
-  "source": "agenda",
-  "home": "REINO UNIDO",
-  "away": "ALEMANHA",
-  "start": "2026-11-26T08:40:00+00:00",
-  "url": "https://www.youtube.com/watch?v=xnDsGyolc1Y"
+  "id": "sa_p_JplCXg",
+  "title": "AO VIVO: BORUSSIA DORTMUND X BAYER LEVERKUSEN | BUNDESLIGA 26/27 | 11ª RODADA",
+  "published": "2026-11-19T12:00:58+00:00",
+  "start": null
  },
  {
-  "id": "agenda:marrocos-x-espanha:2026-11-26",
-  "source": "agenda",
-  "home": "MARROCOS",
-  "away": "ESPANHA",
-  "start": "2026-11-26T14:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=YlVTi866wY4"
- },
- {
-  "id": "YlVTi866wY4",
-  "title": "AO VIVO: MARROCOS X ESPANHA | COPA DO MUNDO SUB-17 2026 | FASE DE GRUPOS",
-  "published": "2026-11-16T12:00:16+00:00",
-  "start": "2026-11-26T14:30:00+00:00"
- },
- {
-  "id": "agenda:austria-x-espanha:2026-11-26",
-  "source": "agenda",
-  "home": "ÁUSTRIA",
-  "away": "ESPANHA",
-  "start": "2026-11-26T15:40:00+00:00",
-  "url": "https://www.youtube.com/watch?v=0yEpIvTk5Ts"
- },
- {
-  "id": "EAyUIdK-kFQ",
-  "title": "AO VIVO (SOM AMBIENTE): BEŞIKTAŞ X HAPOEL BEER SHEVA | EUROPA LEAGUE 26/27 | 5ª RODADA",
-  "published": "2026-11-26T20:27:26+00:00",
-  "start": "2026-11-26T17:29:58+00:00"
- },
- {
-  "id": "agenda:olympique-marseille-x-levski-sofia:2026-11-26",
-  "source": "agenda",
-  "home": "OLYMPIQUE MARSEILLE",
-  "away": "LEVSKI SOFIA",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=AJiwj8dS2MQ"
- },
- {
-  "id": "agenda:jablonec-x-lugano:2026-11-26",
-  "source": "agenda",
-  "home": "JABLONEC",
-  "away": "LUGANO",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=9t224Jl6D-8"
- },
- {
-  "id": "agenda:brighton-x-u-craiova:2026-11-26",
-  "source": "agenda",
-  "home": "BRIGHTON",
-  "away": "U CRAIOVA",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=Mr4pshLicZM"
- },
- {
-  "id": "agenda:besiktas-x-hapoel-beer-sheva:2026-11-26",
-  "source": "agenda",
-  "home": "BEŞIKTAŞ",
-  "away": "HAPOEL BEER SHEVA",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=EAyUIdK-kFQ"
- },
- {
-  "id": "agenda:viktoria-plzen-x-benfica:2026-11-26",
-  "source": "agenda",
-  "home": "VIKTORIA PLZEŇ",
-  "away": "BENFICA",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=fNHrzlxD7C8"
- },
- {
-  "id": "agenda:celta-x-bournemouth:2026-11-26",
-  "source": "agenda",
-  "home": "CELTA",
-  "away": "BOURNEMOUTH",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=rD0EwHBUc1c"
- },
- {
-  "id": "agenda:hearts-x-monaco:2026-11-26",
-  "source": "agenda",
-  "home": "HEARTS",
-  "away": "MÔNACO",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=QLMYhEXsyYY"
- },
- {
-  "id": "agenda:olympiakos-x-milan:2026-11-26",
-  "source": "agenda",
-  "home": "OLYMPIAKOS",
-  "away": "MILAN",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=lwy1aTGEzxw"
- },
- {
-  "id": "agenda:ajax-x-thun:2026-11-26",
-  "source": "agenda",
-  "home": "AJAX",
-  "away": "THUN",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=0U3jxysJVBA"
- },
- {
-  "id": "agenda:iberia-x-getafe:2026-11-26",
-  "source": "agenda",
-  "home": "IBERIA",
-  "away": "GETAFE",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=uSazQJDymco"
- },
- {
-  "id": "agenda:dinamo-zagreb-x-bayer-leverkusen:2026-11-26",
-  "source": "agenda",
-  "home": "DINAMO ZAGREB",
-  "away": "BAYER LEVERKUSEN",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=kPjb7nhbfeg"
- },
- {
-  "id": "agenda:crystal-palace-x-real-sociedad:2026-11-26",
-  "source": "agenda",
-  "home": "CRYSTAL PALACE",
-  "away": "REAL SOCIEDAD",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=QLMYhEXsyYY"
- },
- {
-  "id": "agenda:juventus-x-omonia:2026-11-26",
-  "source": "agenda",
-  "home": "JUVENTUS",
-  "away": "OMONIA",
-  "start": "2026-11-26T17:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=lwy1aTGEzxw"
- },
- {
-  "id": "agenda:freiburg-x-twente:2026-11-26",
-  "source": "agenda",
-  "home": "FREIBURG",
-  "away": "TWENTE",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=pqGgFfGUcFU"
- },
- {
-  "id": "agenda:nec-nijmegen-x-rennes:2026-11-26",
-  "source": "agenda",
-  "home": "NEC NIJMEGEN",
-  "away": "RENNES",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=uko5Zl0zG74"
- },
- {
-  "id": "agenda:lyon-x-lillestrm:2026-11-26",
-  "source": "agenda",
-  "home": "LYON",
-  "away": "LILLESTRØM",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=QrOM2f9cwzA"
- },
- {
-  "id": "agenda:borac-x-atalanta:2026-11-26",
-  "source": "agenda",
-  "home": "BORAC",
-  "away": "ATALANTA",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=h-fp2h7UOns"
- },
- {
-  "id": "agenda:braga-x-kups:2026-11-26",
-  "source": "agenda",
-  "home": "BRAGA",
-  "away": "KUPS",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=9lcWYyhlTVQ"
- },
- {
-  "id": "agenda:torreense-x-celtic:2026-11-26",
-  "source": "agenda",
-  "home": "TORREENSE",
-  "away": "CELTIC",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=Jtqi_cW0EJM"
- },
- {
-  "id": "agenda:cska-sofia-x-trabzonspor:2026-11-26",
-  "source": "agenda",
-  "home": "CSKA SOFIA",
-  "away": "TRABZONSPOR",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=dASnIbujkBc"
- },
- {
-  "id": "agenda:nordsjaelland-x-panathinaikos:2026-11-26",
-  "source": "agenda",
-  "home": "NORDSJAELLAND",
-  "away": "PANATHINAIKOS",
-  "start": "2026-11-26T19:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=mNtB4XCk1NE"
- },
- {
-  "id": "uko5Zl0zG74",
-  "title": "AO VIVO (SOM AMBIENTE): NEC NIJMEGEN X RENNES | EUROPA LEAGUE 26/27 | 5ª RODADA",
-  "published": "2026-11-18T12:03:03+00:00",
-  "start": "2026-11-26T19:45:04+00:00"
- },
- {
-  "id": "9lcWYyhlTVQ",
-  "title": "AO VIVO (SOM AMBIENTE): BRAGA X KUPS | CONFERENCE LEAGUE 26/27 | 4ª RODADA",
-  "published": "2026-11-18T12:03:49+00:00",
-  "start": "2026-11-26T19:45:10+00:00"
- },
- {
-  "id": "pqGgFfGUcFU",
-  "title": "AO VIVO (SOM AMBIENTE): FREIBURG X TWENTE | CONFERENCE LEAGUE 26/27 | 4ª RODADA",
-  "published": "2026-11-18T12:04:00+00:00",
-  "start": "2026-11-26T19:45:10+00:00"
- },
- {
-  "id": "mNtB4XCk1NE",
-  "title": "AO VIVO (SOM AMBIENTE): NORDSJAELLAND X PANATHINAIKOS | CONFERENCE LEAGUE 26/27 | RODADA",
-  "published": "2026-11-18T12:04:14+00:00",
-  "start": "2026-11-26T19:45:17+00:00"
- },
- {
-  "id": "Jtqi_cW0EJM",
-  "title": "AO VIVO (SOM AMBIENTE): TORREENSE X CELTIC | EUROPA LEAGUE 26/27 | 5ª RODADA",
-  "published": "2026-11-18T12:03:14+00:00",
-  "start": "2026-11-26T19:46:41+00:00"
- },
- {
-  "id": "QrOM2f9cwzA",
-  "title": "AO VIVO (SOM AMBIENTE): LYON X LILLESTRØM | EUROPA LEAGUE 26/27 | 5ª RODADA",
-  "published": "2026-11-18T12:02:51+00:00",
-  "start": "2026-11-26T19:46:55+00:00"
- },
- {
-  "id": "dASnIbujkBc",
-  "title": "AO VIVO (SOM AMBIENTE): CSKA SOFIA X TRABZONSPOR | CONFERENCE LEAGUE 26/27 | 4ª RODADA",
-  "published": "2026-11-18T12:03:25+00:00",
-  "start": "2026-11-26T19:46:57+00:00"
- },
- {
-  "id": "h-fp2h7UOns",
-  "title": "AO VIVO (SOM AMBIENTE): BORAC X ATALANTA | CONFERENCE LEAGUE 26/27 | 4ª RODADA",
-  "published": "2026-11-18T12:03:35+00:00",
-  "start": "2026-11-26T19:47:53+00:00"
+  "id": "rJ6wCu6W4Vs",
+  "title": "AO VIVO: LYON X MÔNACO | LIGUE 1 26/27 | 12ª RODADA",
+  "published": "2026-11-19T12:01:07+00:00",
+  "start": null
  },
  {
   "id": "agenda:costa-rica-x-brasil:2026-11-27",
@@ -518,7 +278,7 @@
   "source": "agenda",
   "home": "BORUSSIA DORTMUND",
   "away": "BAYER LEVERKUSEN",
-  "start": "2026-11-29T17:50:00+00:00",
+  "start": "2026-11-29T17:30:00+00:00",
   "url": "https://www.youtube.com/watch?v=sa_p_JplCXg"
  },
  {
@@ -536,6 +296,14 @@
   "away": "MILAN",
   "start": "2026-11-30T14:15:00+00:00",
   "url": "https://www.youtube.com/watch?v=ihDNGGEkmJY"
+ },
+ {
+  "id": "agenda:podpah-x-furia:2026-11-30",
+  "source": "agenda",
+  "home": "PODPAH",
+  "away": "FURIA",
+  "start": "2026-11-30T18:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=D9W76mIk0f0"
  },
  {
   "id": "agenda:espanyol-x-getafe:2026-11-30",
