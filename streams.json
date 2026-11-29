@@ -482,6 +482,14 @@
   "url": "https://www.youtube.com/watch?v=vxTJ_F6zw_I"
  },
  {
+  "id": "agenda:italia-x-espanha:2026-11-29",
+  "source": "agenda",
+  "home": "ITÁLIA",
+  "away": "ESPANHA",
+  "start": "2026-11-29T13:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=N4zVIzG6uRM"
+ },
+ {
   "id": "agenda:a-coruna-x-barcelona:2026-11-29",
   "source": "agenda",
   "home": "A CORUÑA",
@@ -544,5 +552,13 @@
   "away": "SÃO PAULO",
   "start": "2026-12-02T23:00:00+00:00",
   "url": "https://www.youtube.com/watch?v=djYK6lMheNs"
+ },
+ {
+  "id": "agenda:palmeiras-x-toluca:2026-12-09",
+  "source": "agenda",
+  "home": "PALMEIRAS",
+  "away": "TOLUCA",
+  "start": "2026-12-09T17:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=lwnBB9FYKnc"
  }
 ]
