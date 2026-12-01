@@ -30,68 +30,6 @@
   "start": null
  },
  {
-  "id": "agenda:costa-rica-x-brasil:2026-11-27",
-  "source": "agenda",
-  "home": "COSTA RICA",
-  "away": "BRASIL",
-  "start": "2026-11-27T13:15:00+00:00",
-  "url": "https://www.youtube.com/watch?v=5Cf-sjehPFc"
- },
- {
-  "id": "agenda:italia-x-tchequia:2026-11-27",
-  "source": "agenda",
-  "home": "ITÁLIA",
-  "away": "TCHÉQUIA",
-  "start": "2026-11-27T14:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=ro3Mu-Ki31k"
- },
- {
-  "id": "ro3Mu-Ki31k",
-  "title": "AO VIVO: COPA DAVIS 2026 | COBOLLI X LEHEČKA | ITÁLIA X TCHÉQUIA | SEMIFINAL",
-  "published": "2026-11-27T04:23:05+00:00",
-  "start": "2026-11-27T14:45:00+00:00"
- },
- {
-  "id": "agenda:cobolli-x-lehecka:2026-11-27",
-  "source": "agenda",
-  "home": "COBOLLI",
-  "away": "LEHEČKA",
-  "start": "2026-11-27T14:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=ro3Mu-Ki31k"
- },
- {
-  "id": "agenda:werder-bremen-x-borussia-monchengladbach:2026-11-27",
-  "source": "agenda",
-  "home": "WERDER BREMEN",
-  "away": "BORUSSIA MÖNCHENGLADBACH",
-  "start": "2026-11-27T19:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=nE3wa2GZGoc"
- },
- {
-  "id": "agenda:stade-brestois-x-paris-fc:2026-11-27",
-  "source": "agenda",
-  "home": "STADE BRESTOIS",
-  "away": "PARIS FC",
-  "start": "2026-11-27T19:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=JsFfki4iSbE"
- },
- {
-  "id": "agenda:levante-x-racing-club:2026-11-27",
-  "source": "agenda",
-  "home": "LEVANTE",
-  "away": "RACING CLUB",
-  "start": "2026-11-27T19:55:00+00:00",
-  "url": "https://www.youtube.com/watch?v=u3RYKn-E09A"
- },
- {
-  "id": "agenda:palmeiras-x-vasco:2026-11-27",
-  "source": "agenda",
-  "home": "PALMEIRAS",
-  "away": "VASCO",
-  "start": "2026-11-27T20:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=wxhbsN1XUFE"
- },
- {
   "id": "agenda:manchester-united-x-brentford:2026-11-28",
   "source": "agenda",
   "home": "MANCHESTER UNITED",
@@ -322,6 +260,14 @@
   "url": "https://www.youtube.com/watch?v=D9W76mIk0f0"
  },
  {
+  "id": "agenda:podpah-x-dendele:2026-11-30",
+  "source": "agenda",
+  "home": "PODPAH",
+  "away": "DENDELE",
+  "start": "2026-11-30T19:10:00+00:00",
+  "url": "https://www.youtube.com/watch?v=D9W76mIk0f0"
+ },
+ {
   "id": "agenda:espanyol-x-getafe:2026-11-30",
   "source": "agenda",
   "home": "ESPANYOL",
@@ -338,11 +284,43 @@
   "url": "https://www.youtube.com/watch?v=KmEkWbcxNn0"
  },
  {
+  "id": "agenda:corinthians-x-red-bull-bragantino:2026-12-01",
+  "source": "agenda",
+  "home": "CORINTHIANS",
+  "away": "RED BULL BRAGANTINO",
+  "start": "2026-12-01T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=UF06fKVBMIM"
+ },
+ {
+  "id": "agenda:real-sociedad-x-real-madrid:2026-12-02",
+  "source": "agenda",
+  "home": "REAL SOCIEDAD",
+  "away": "REAL MADRID",
+  "start": "2026-12-02T17:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=YnniGfjokn8"
+ },
+ {
+  "id": "agenda:manchester-city-x-leeds:2026-12-02",
+  "source": "agenda",
+  "home": "MANCHESTER CITY",
+  "away": "LEEDS",
+  "start": "2026-12-02T18:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=WSo2eKx3YaQ"
+ },
+ {
+  "id": "agenda:barcelona-x-atletico-de-madrid:2026-12-02",
+  "source": "agenda",
+  "home": "BARCELONA",
+  "away": "ATLÉTICO DE MADRID",
+  "start": "2026-12-02T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=sYjapNgkIEw"
+ },
+ {
   "id": "agenda:athletico-pr-x-sao-paulo:2026-12-02",
   "source": "agenda",
   "home": "ATHLETICO-PR",
   "away": "SÃO PAULO",
-  "start": "2026-12-02T23:00:00+00:00",
+  "start": "2026-12-02T22:20:00+00:00",
   "url": "https://www.youtube.com/watch?v=djYK6lMheNs"
  },
  {
