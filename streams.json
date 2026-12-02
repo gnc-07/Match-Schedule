@@ -30,122 +30,6 @@
   "start": null
  },
  {
-  "id": "agenda:manchester-united-x-brentford:2026-11-28",
-  "source": "agenda",
-  "home": "MANCHESTER UNITED",
-  "away": "BRENTFORD",
-  "start": "2026-11-28T14:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=rMVKpNgrIbw"
- },
- {
-  "id": "agenda:malaga-x-athletic-bilbao:2026-11-28",
-  "source": "agenda",
-  "home": "MÁLAGA",
-  "away": "ATHLETIC BILBAO",
-  "start": "2026-11-28T15:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=bwg7nfvEk-k"
- },
- {
-  "id": "agenda:angers-x-lens:2026-11-28",
-  "source": "agenda",
-  "home": "ANGERS",
-  "away": "LENS",
-  "start": "2026-11-28T16:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=T2vDd5LDNMw"
- },
- {
-  "id": "agenda:elche-x-atletico-de-madrid:2026-11-28",
-  "source": "agenda",
-  "home": "ELCHE",
-  "away": "ATLÉTICO DE MADRID",
-  "start": "2026-11-28T16:50:00+00:00",
-  "url": "https://www.youtube.com/watch?v=ZRmZW05_xY4"
- },
- {
-  "id": "agenda:palmeiras-x-estudiantes:2026-11-28",
-  "source": "agenda",
-  "home": "PALMEIRAS",
-  "away": "ESTUDIANTES",
-  "start": "2026-11-28T18:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=o7zWtSEbBUU"
- },
- {
-  "id": "o7zWtSEbBUU",
-  "title": "AO VIVO: FINAL DA LIBERTADORES 2026 | PALMEIRAS X ESTUDIANTES | NOCHE DE COPA",
-  "published": "2026-11-23T19:56:45+00:00",
-  "start": "2026-11-28T18:00:00+00:00"
- },
- {
-  "id": "agenda:psg-x-fc-lorient:2026-11-28",
-  "source": "agenda",
-  "home": "PSG",
-  "away": "FC LORIENT",
-  "start": "2026-11-28T19:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=JZdXogFEnQI"
- },
- {
-  "id": "JZdXogFEnQI",
-  "title": "AO VIVO: PSG X FC LORIENT | LIGUE 1 26/27 | 12ª RODADA",
-  "published": "2026-11-18T12:00:37+00:00",
-  "start": "2026-11-28T19:00:05+00:00"
- },
- {
-  "id": "agenda:real-madrid-x-deportivo-alaves:2026-11-28",
-  "source": "agenda",
-  "home": "REAL MADRID",
-  "away": "DEPORTIVO ALAVÉS",
-  "start": "2026-11-28T19:15:00+00:00",
-  "url": "https://www.youtube.com/watch?v=zqCuqfQB7vg"
- },
- {
-  "id": "zqCuqfQB7vg",
-  "title": "AO VIVO: REAL MADRID X DEPORTIVO ALAVÉS | LALIGA 26/27 | 14ª RODADA",
-  "published": "2026-11-18T12:00:52+00:00",
-  "start": "2026-11-28T19:15:27+00:00"
- },
- {
-  "id": "agenda:le-havre-x-strasbourg:2026-11-28",
-  "source": "agenda",
-  "home": "LE HAVRE",
-  "away": "STRASBOURG",
-  "start": "2026-11-28T19:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=E_Agz71F6Go"
- },
- {
-  "id": "agenda:le-mans-x-lille:2026-11-28",
-  "source": "agenda",
-  "home": "LE MANS",
-  "away": "LILLE",
-  "start": "2026-11-28T19:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=3QimXz6KVYg"
- },
- {
-  "id": "agenda:nice-x-troyes:2026-11-28",
-  "source": "agenda",
-  "home": "NICE",
-  "away": "TROYES",
-  "start": "2026-11-28T19:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=YJNxzqFaoBY"
- },
- {
-  "id": "3QimXz6KVYg",
-  "title": "AO VIVO (SOM AMBIENTE): LE MANS X LILLE | LIGUE 1 26/27 | 12ª RODADA",
-  "published": "2026-11-20T12:00:14+00:00",
-  "start": "2026-11-28T19:30:46+00:00"
- },
- {
-  "id": "YJNxzqFaoBY",
-  "title": "AO VIVO (SOM AMBIENTE): NICE X TROYES | LIGUE 1 26/27 | 12ª RODADA",
-  "published": "2026-11-20T12:00:29+00:00",
-  "start": "2026-11-28T19:30:46+00:00"
- },
- {
-  "id": "E_Agz71F6Go",
-  "title": "AO VIVO (SOM AMBIENTE): LE HAVRE X STRASBOURG | LIGUE 1 26/27 | 12ª RODADA",
-  "published": "2026-11-20T12:00:47+00:00",
-  "start": "2026-11-28T19:31:05+00:00"
- },
- {
   "id": "u-X5pvYcSFk",
   "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | CHINA X BRASIL | COPA DO MUNDO POR EQUIPES MISTAS",
   "published": "2026-11-28T17:51:16+00:00",
@@ -292,6 +176,18 @@
   "url": "https://www.youtube.com/watch?v=UF06fKVBMIM"
  },
  {
+  "id": "8ak_pe1UPNs",
+  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | BRASIL X SUÉCIA | COPA DO MUNDO POR EQUIPES MISTAS",
+  "published": "2026-12-01T22:10:55+00:00",
+  "start": "2026-12-02T02:07:42+00:00"
+ },
+ {
+  "id": "yTc3_yU0Ugk",
+  "title": "AO VIVO: TÊNIS DE MESA | BRASIL X HONG KONG | COPA DO MUNDO POR EQUIPES MISTAS",
+  "published": "2026-12-01T12:00:03+00:00",
+  "start": "2026-12-02T09:25:00+00:00"
+ },
+ {
   "id": "agenda:real-sociedad-x-real-madrid:2026-12-02",
   "source": "agenda",
   "home": "REAL SOCIEDAD",
@@ -322,6 +218,12 @@
   "away": "SÃO PAULO",
   "start": "2026-12-02T22:20:00+00:00",
   "url": "https://www.youtube.com/watch?v=djYK6lMheNs"
+ },
+ {
+  "id": "VH2a_A6iBvU",
+  "title": "AO VIVO: TÊNIS DE MESA | BRASIL X COREIA DO SUL | COPA DO MUNDO POR EQUIPES MISTAS",
+  "published": "2026-12-01T12:00:10+00:00",
+  "start": "2026-12-03T11:25:00+00:00"
  },
  {
   "id": "agenda:palmeiras-x-toluca:2026-12-09",
