@@ -30,22 +30,6 @@
   "start": null
  },
  {
-  "id": "agenda:brasil-x-mocambique:2026-11-30",
-  "source": "agenda",
-  "home": "BRASIL",
-  "away": "MOÇAMBIQUE",
-  "start": "2026-11-30T12:15:00+00:00",
-  "url": "https://www.youtube.com/watch?v=fJw8LgtBxAw"
- },
- {
-  "id": "agenda:cagliari-x-milan:2026-11-30",
-  "source": "agenda",
-  "home": "CAGLIARI",
-  "away": "MILAN",
-  "start": "2026-11-30T14:15:00+00:00",
-  "url": "https://www.youtube.com/watch?v=ihDNGGEkmJY"
- },
- {
   "id": "agenda:mexico-x-argentina:2026-11-30",
   "source": "agenda",
   "home": "MÉXICO",
@@ -158,6 +142,12 @@
   "away": "MARROCOS",
   "start": "2026-12-03T14:15:00+00:00",
   "url": "https://www.youtube.com/watch?v=5ysObgS6_kg"
+ },
+ {
+  "id": "5ysObgS6_kg",
+  "title": "AO VIVO: BRASIL X MARROCOS | COPA DO MUNDO SUB-17 MASCULINA FIFA 2026 | OITAVAS DE FINAL",
+  "published": "2026-11-30T21:00:02+00:00",
+  "start": "2026-12-03T14:15:04+00:00"
  },
  {
   "id": "agenda:roger-federer-x-joao-fonseca:2026-12-05",
