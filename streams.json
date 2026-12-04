@@ -30,38 +30,6 @@
   "start": null
  },
  {
-  "id": "agenda:mexico-x-argentina:2026-11-30",
-  "source": "agenda",
-  "home": "MÉXICO",
-  "away": "ARGENTINA",
-  "start": "2026-11-30T15:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=wHqAslKmJI8"
- },
- {
-  "id": "agenda:podpah-x-furia:2026-11-30",
-  "source": "agenda",
-  "home": "PODPAH",
-  "away": "FURIA",
-  "start": "2026-11-30T18:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=D9W76mIk0f0"
- },
- {
-  "id": "agenda:podpah-x-dendele:2026-11-30",
-  "source": "agenda",
-  "home": "PODPAH",
-  "away": "DENDELE",
-  "start": "2026-11-30T19:10:00+00:00",
-  "url": "https://www.youtube.com/watch?v=D9W76mIk0f0"
- },
- {
-  "id": "agenda:espanyol-x-getafe:2026-11-30",
-  "source": "agenda",
-  "home": "ESPANYOL",
-  "away": "GETAFE",
-  "start": "2026-11-30T19:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=wKgVH7z4Bco"
- },
- {
   "id": "agenda:franca-x-uganda:2026-12-01",
   "source": "agenda",
   "home": "FRANÇA",
@@ -150,6 +118,78 @@
   "start": "2026-12-03T14:15:04+00:00"
  },
  {
+  "id": "agenda:toulouse-x-paris-saint-germain:2026-12-04",
+  "source": "agenda",
+  "home": "TOULOUSE",
+  "away": "PARIS SAINT-GERMAIN",
+  "start": "2026-12-04T19:05:00+00:00",
+  "url": "https://www.youtube.com/watch?v=vCszEE7rxhA"
+ },
+ {
+  "id": "agenda:deportivo-alaves-x-espanyol:2026-12-04",
+  "source": "agenda",
+  "home": "DEPORTIVO ALAVÉS",
+  "away": "ESPANYOL",
+  "start": "2026-12-04T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=KFAeHDCyvjA"
+ },
+ {
+  "id": "agenda:manchester-united-x-coventry-city:2026-12-05",
+  "source": "agenda",
+  "home": "MANCHESTER UNITED",
+  "away": "COVENTRY CITY",
+  "start": "2026-12-05T14:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=d6mWU2se9Eo"
+ },
+ {
+  "id": "agenda:rayo-vallecano-x-levante:2026-12-05",
+  "source": "agenda",
+  "home": "RAYO VALLECANO",
+  "away": "LEVANTE",
+  "start": "2026-12-05T14:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=QJE30KziVb4"
+ },
+ {
+  "id": "agenda:lille-x-auxerre:2026-12-05",
+  "source": "agenda",
+  "home": "LILLE",
+  "away": "AUXERRE",
+  "start": "2026-12-05T15:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=YugEFEVQdT0"
+ },
+ {
+  "id": "agenda:frosinone-x-internazionale:2026-12-05",
+  "source": "agenda",
+  "home": "FROSINONE",
+  "away": "INTERNAZIONALE",
+  "start": "2026-12-05T16:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=bSmKpe21RmY"
+ },
+ {
+  "id": "agenda:eintracht-frankfurt-x-werder-bremen:2026-12-05",
+  "source": "agenda",
+  "home": "EINTRACHT FRANKFURT",
+  "away": "WERDER BREMEN",
+  "start": "2026-12-05T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=fEqOjker3Wg"
+ },
+ {
+  "id": "agenda:monaco-x-angers:2026-12-05",
+  "source": "agenda",
+  "home": "MÔNACO",
+  "away": "ANGERS",
+  "start": "2026-12-05T19:05:00+00:00",
+  "url": "https://www.youtube.com/watch?v=GmthvVgtw8w"
+ },
+ {
+  "id": "agenda:paris-fc-x-le-mans:2026-12-05",
+  "source": "agenda",
+  "home": "PARIS FC",
+  "away": "LE MANS",
+  "start": "2026-12-05T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=_fi_wS8KCOY"
+ },
+ {
   "id": "agenda:roger-federer-x-joao-fonseca:2026-12-05",
   "source": "agenda",
   "home": "ROGER FEDERER",
@@ -158,12 +198,76 @@
   "url": "https://www.youtube.com/watch?v=7nSGu1bDqKQ"
  },
  {
+  "id": "agenda:osasuna-x-elche:2026-12-06",
+  "source": "agenda",
+  "home": "OSASUNA",
+  "away": "ELCHE",
+  "start": "2026-12-06T12:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=5ltC2myIbDg"
+ },
+ {
+  "id": "agenda:estac-troyes-x-lyon:2026-12-06",
+  "source": "agenda",
+  "home": "ESTAC TROYES",
+  "away": "LYON",
+  "start": "2026-12-06T13:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=ui3YOba8-Yw"
+ },
+ {
+  "id": "agenda:schalke-x-borussia-dortmund:2026-12-06",
+  "source": "agenda",
+  "home": "SCHALKE",
+  "away": "BORUSSIA DORTMUND",
+  "start": "2026-12-06T13:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=0PCI7WqCzds"
+ },
+ {
+  "id": "agenda:athletic-club-bilbao-x-real-madrid:2026-12-06",
+  "source": "agenda",
+  "home": "ATHLETIC CLUB BILBAO",
+  "away": "REAL MADRID",
+  "start": "2026-12-06T14:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=TWmiwv2j77w"
+ },
+ {
+  "id": "agenda:rennes-x-stade-brestois:2026-12-06",
+  "source": "agenda",
+  "home": "RENNES",
+  "away": "STADE BRESTOIS",
+  "start": "2026-12-06T16:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=kUJhkHONIH0"
+ },
+ {
+  "id": "agenda:getafe-x-valencia:2026-12-06",
+  "source": "agenda",
+  "home": "GETAFE",
+  "away": "VALENCIA",
+  "start": "2026-12-06T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=crfZCHoDY3g"
+ },
+ {
   "id": "agenda:olympique-marseille-x-nice:2026-12-06",
   "source": "agenda",
   "home": "OLYMPIQUE MARSEILLE",
   "away": "NICE",
   "start": "2026-12-06T19:05:00+00:00",
   "url": "https://www.youtube.com/watch?v=3pKPaEwqb1Y"
+ },
+ {
+  "id": "agenda:atletico-de-madrid-x-real-betis:2026-12-06",
+  "source": "agenda",
+  "home": "ATLÉTICO DE MADRID",
+  "away": "REAL BETIS",
+  "start": "2026-12-06T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=d4R0P2LL9-0"
+ },
+ {
+  "id": "agenda:sevilla-x-malaga:2026-12-07",
+  "source": "agenda",
+  "home": "SEVILLA",
+  "away": "MÁLAGA",
+  "start": "2026-12-07T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=P0d18ewyL34"
  },
  {
   "id": "agenda:palmeiras-x-toluca:2026-12-09",
