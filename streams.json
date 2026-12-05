@@ -30,12 +30,6 @@
   "start": null
  },
  {
-  "id": "8ak_pe1UPNs",
-  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | BRASIL X SUÉCIA | COPA DO MUNDO POR EQUIPES MISTAS",
-  "published": "2026-12-01T22:10:55+00:00",
-  "start": "2026-12-02T02:07:42+00:00"
- },
- {
   "id": "yTc3_yU0Ugk",
   "title": "AO VIVO: TÊNIS DE MESA | BRASIL X HONG KONG | COPA DO MUNDO POR EQUIPES MISTAS",
   "published": "2026-12-01T12:00:03+00:00",
@@ -130,6 +124,12 @@
   "start": "2026-12-04T19:45:12+00:00"
  },
  {
+  "id": "WS5Giw3uqX8",
+  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | CHINA X ALEMANHA | COPA DO MUNDO POR EQUIPES MISTAS | SEMI",
+  "published": "2026-12-04T21:02:05+00:00",
+  "start": "2026-12-05T10:00:00+00:00"
+ },
+ {
   "id": "agenda:manchester-united-x-coventry-city:2026-12-05",
   "source": "agenda",
   "home": "MANCHESTER UNITED",
@@ -208,6 +208,14 @@
   "away": "FC LORIENT",
   "start": "2026-12-05T19:30:00+00:00",
   "url": "https://www.youtube.com/watch?v=sFmE5bWIjvw"
+ },
+ {
+  "id": "agenda:fluminense-x-corinthians:2026-12-05",
+  "source": "agenda",
+  "home": "FLUMINENSE",
+  "away": "CORINTHIANS",
+  "start": "2026-12-05T21:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=4cCpLfh_QJ4"
  },
  {
   "id": "agenda:roger-federer-x-joao-fonseca:2026-12-05",
