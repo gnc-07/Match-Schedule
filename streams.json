@@ -30,14 +30,6 @@
   "start": null
  },
  {
-  "id": "agenda:athletico-pr-x-sao-paulo:2026-12-02",
-  "source": "agenda",
-  "home": "ATHLETICO-PR",
-  "away": "SÃO PAULO",
-  "start": "2026-12-02T22:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=djYK6lMheNs"
- },
- {
   "id": "VH2a_A6iBvU",
   "title": "AO VIVO: TÊNIS DE MESA | BRASIL X COREIA DO SUL | COPA DO MUNDO POR EQUIPES MISTAS",
   "published": "2026-12-01T12:00:10+00:00",
@@ -230,6 +222,18 @@
   "away": "JOÃO FONSECA",
   "start": "2026-12-05T22:00:00+00:00",
   "url": "https://www.youtube.com/watch?v=7nSGu1bDqKQ"
+ },
+ {
+  "id": "6lDcpVY8a_8",
+  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | ALEMANHA X COREIA | EQUIPES MISTAS | DISPUTA DE BRONZE",
+  "published": "2026-12-06T00:47:24+00:00",
+  "start": "2026-12-06T05:54:30+00:00"
+ },
+ {
+  "id": "w_aW6jWAqVc",
+  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | CHINA X JAPÃO | COPA DO MUNDO POR EQUIPES MISTAS | FINAL",
+  "published": "2026-12-06T00:52:30+00:00",
+  "start": "2026-12-06T12:00:00+00:00"
  },
  {
   "id": "agenda:osasuna-x-elche:2026-12-06",
