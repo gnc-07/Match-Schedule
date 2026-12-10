@@ -6,88 +6,6 @@
   "start": null
  },
  {
-  "id": "w_aW6jWAqVc",
-  "title": "AO VIVO (SOM AMBIENTE): TÊNIS DE MESA | CHINA X JAPÃO | COPA DO MUNDO POR EQUIPES MISTAS | FINAL",
-  "published": "2026-12-06T00:52:30+00:00",
-  "start": "2026-12-06T12:00:00+00:00"
- },
- {
-  "id": "agenda:osasuna-x-elche:2026-12-06",
-  "source": "agenda",
-  "home": "OSASUNA",
-  "away": "ELCHE",
-  "start": "2026-12-06T12:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=5ltC2myIbDg"
- },
- {
-  "id": "agenda:estac-troyes-x-lyon:2026-12-06",
-  "source": "agenda",
-  "home": "ESTAC TROYES",
-  "away": "LYON",
-  "start": "2026-12-06T13:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=ui3YOba8-Yw"
- },
- {
-  "id": "agenda:schalke-x-borussia-dortmund:2026-12-06",
-  "source": "agenda",
-  "home": "SCHALKE",
-  "away": "BORUSSIA DORTMUND",
-  "start": "2026-12-06T13:50:00+00:00",
-  "url": "https://www.youtube.com/watch?v=0PCI7WqCzds"
- },
- {
-  "id": "agenda:athletic-club-bilbao-x-real-madrid:2026-12-06",
-  "source": "agenda",
-  "home": "ATHLETIC CLUB BILBAO",
-  "away": "REAL MADRID",
-  "start": "2026-12-06T14:35:00+00:00",
-  "url": "https://www.youtube.com/watch?v=TWmiwv2j77w"
- },
- {
-  "id": "agenda:rennes-x-stade-brestois:2026-12-06",
-  "source": "agenda",
-  "home": "RENNES",
-  "away": "STADE BRESTOIS",
-  "start": "2026-12-06T16:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=kUJhkHONIH0"
- },
- {
-  "id": "agenda:getafe-x-valencia:2026-12-06",
-  "source": "agenda",
-  "home": "GETAFE",
-  "away": "VALENCIA",
-  "start": "2026-12-06T16:50:00+00:00",
-  "url": "https://www.youtube.com/watch?v=crfZCHoDY3g"
- },
- {
-  "id": "crfZCHoDY3g",
-  "title": "AO VIVO: ATLÉTICO DE MADRID X REAL BETIS | LALIGA 26/27 | 15ª RODADA",
-  "published": "2026-11-26T12:01:07+00:00",
-  "start": "2026-12-06T17:08:00+00:00"
- },
- {
-  "id": "agenda:atletico-de-madrid-x-real-betis:2026-12-06",
-  "source": "agenda",
-  "home": "ATLÉTICO DE MADRID",
-  "away": "REAL BETIS",
-  "start": "2026-12-06T17:10:00+00:00",
-  "url": "https://www.youtube.com/watch?v=crfZCHoDY3g"
- },
- {
-  "id": "agenda:olympique-marseille-x-nice:2026-12-06",
-  "source": "agenda",
-  "home": "OLYMPIQUE MARSEILLE",
-  "away": "NICE",
-  "start": "2026-12-06T19:05:00+00:00",
-  "url": "https://www.youtube.com/watch?v=3pKPaEwqb1Y"
- },
- {
-  "id": "3pKPaEwqb1Y",
-  "title": "AO VIVO: OLYMPIQUE MARSEILLE X NICE | LIGUE 1 26/27 | 13ª RODADA",
-  "published": "2026-11-26T12:01:12+00:00",
-  "start": "2026-12-06T19:05:33+00:00"
- },
- {
   "id": "agenda:brasil-x-italia:2026-12-07",
   "source": "agenda",
   "home": "BRASIL",
@@ -154,5 +72,181 @@
   "title": "AO VIVO: FLUMINENSE X INTERNACIONAL | COPINHA F 2026 | SEMIFINAL",
   "published": "2026-12-07T19:32:35+00:00",
   "start": "2026-12-09T21:00:00+00:00"
+ },
+ {
+  "id": "agenda:espanha-x-senegal:2026-12-10",
+  "source": "agenda",
+  "home": "ESPANHA",
+  "away": "SENEGAL",
+  "start": "2026-12-10T12:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=TC94Vtkif4w"
+ },
+ {
+  "id": "agenda:franca-x-italia:2026-12-10",
+  "source": "agenda",
+  "home": "FRANÇA",
+  "away": "ITÁLIA",
+  "start": "2026-12-10T15:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=YqlnlWuI280"
+ },
+ {
+  "id": "agenda:riga-fc-x-atalanta:2026-12-10",
+  "source": "agenda",
+  "home": "RIGA FC",
+  "away": "ATALANTA",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=CujhZwdWi7M"
+ },
+ {
+  "id": "agenda:hapoel-beer-sheva-x-juventus:2026-12-10",
+  "source": "agenda",
+  "home": "HAPOEL BEER SHEVA",
+  "away": "JUVENTUS",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=oIwW4D5sC40"
+ },
+ {
+  "id": "agenda:olympique-marseille-x-celta:2026-12-10",
+  "source": "agenda",
+  "home": "OLYMPIQUE MARSEILLE",
+  "away": "CELTA",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=qH5t82YSJzQ"
+ },
+ {
+  "id": "agenda:jagiellonia-x-crystal-palace:2026-12-10",
+  "source": "agenda",
+  "home": "JAGIELLONIA",
+  "away": "CRYSTAL PALACE",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=2I7Iq4IueWM"
+ },
+ {
+  "id": "agenda:omonia-x-celtic:2026-12-10",
+  "source": "agenda",
+  "home": "OMONIA",
+  "away": "CELTIC",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=UxydxyaGjsY"
+ },
+ {
+  "id": "agenda:freiburg-x-panathinaikos:2026-12-10",
+  "source": "agenda",
+  "home": "FREIBURG",
+  "away": "PANATHINAIKOS",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=3KM4ytB4oKo"
+ },
+ {
+  "id": "agenda:rennes-x-dinamo-zagreb:2026-12-10",
+  "source": "agenda",
+  "home": "RENNES",
+  "away": "DINAMO ZAGREB",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=QCVgK1xquT0"
+ },
+ {
+  "id": "agenda:nk-celje-x-olympiakos:2026-12-10",
+  "source": "agenda",
+  "home": "NK CELJE",
+  "away": "OLYMPIAKOS",
+  "start": "2026-12-10T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=8iSa-qgJjkE"
+ },
+ {
+  "id": "agenda:lyon-x-union-saint-gilloise:2026-12-10",
+  "source": "agenda",
+  "home": "LYON",
+  "away": "UNION SAINT-GILLOISE",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=653flSXGzqA"
+ },
+ {
+  "id": "agenda:milan-x-sunderland:2026-12-10",
+  "source": "agenda",
+  "home": "MILAN",
+  "away": "SUNDERLAND",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=-mgizv78PGM"
+ },
+ {
+  "id": "agenda:brighton-x-monaco:2026-12-10",
+  "source": "agenda",
+  "home": "BRIGHTON",
+  "away": "MÔNACO",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=1CDsKFLAt6o"
+ },
+ {
+  "id": "agenda:bournemouth-x-viktoria-plzen:2026-12-10",
+  "source": "agenda",
+  "home": "BOURNEMOUTH",
+  "away": "VIKTORIA PLZEŇ",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=h8uMo3jvzlI"
+ },
+ {
+  "id": "agenda:real-sociedad-x-torreense:2026-12-10",
+  "source": "agenda",
+  "home": "REAL SOCIEDAD",
+  "away": "TORREENSE",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=D01TB6YXQSk"
+ },
+ {
+  "id": "agenda:fc-salzburg-x-sparta-praha:2026-12-10",
+  "source": "agenda",
+  "home": "FC SALZBURG",
+  "away": "SPARTA PRAHA",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=ko4BtBomCko"
+ },
+ {
+  "id": "agenda:hearts-x-borac:2026-12-10",
+  "source": "agenda",
+  "home": "HEARTS",
+  "away": "BORAC",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=gP-hncU5qtA"
+ },
+ {
+  "id": "agenda:sint-truiden-x-ajax:2026-12-10",
+  "source": "agenda",
+  "home": "SINT-TRUIDEN",
+  "away": "AJAX",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=qbx48SJF_jk"
+ },
+ {
+  "id": "agenda:bayer-leverkusen-x-besiktas:2026-12-10",
+  "source": "agenda",
+  "home": "BAYER LEVERKUSEN",
+  "away": "BEŞIKTAŞ",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=6X4A0Eomp4Q"
+ },
+ {
+  "id": "agenda:benfica-x-ofi:2026-12-10",
+  "source": "agenda",
+  "home": "BENFICA",
+  "away": "OFI",
+  "start": "2026-12-10T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=xom8bZvgtiU"
+ },
+ {
+  "id": "agenda:sao-paulo-x-palmeiras:2026-12-10",
+  "source": "agenda",
+  "home": "SÃO PAULO",
+  "away": "PALMEIRAS",
+  "start": "2026-12-10T21:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=lON96YgSWRw"
+ },
+ {
+  "id": "agenda:palmeiras-x-mamelodi:2026-12-12",
+  "source": "agenda",
+  "home": "PALMEIRAS",
+  "away": "MAMELODI",
+  "start": "2026-12-12T17:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=CBJzOIUg92Y"
  }
 ]
