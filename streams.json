@@ -1,35 +1,5 @@
 [
  {
-  "id": "sa_p_JplCXg",
-  "title": "AO VIVO: BORUSSIA DORTMUND X BAYER LEVERKUSEN | BUNDESLIGA 26/27 | 11ª RODADA",
-  "published": "2026-11-19T12:00:58+00:00",
-  "start": null
- },
- {
-  "id": "agenda:brasil-x-italia:2026-12-07",
-  "source": "agenda",
-  "home": "BRASIL",
-  "away": "ITÁLIA",
-  "start": "2026-12-07T13:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=n_xPVkQt56U"
- },
- {
-  "id": "agenda:espanha-x-argentina:2026-12-07",
-  "source": "agenda",
-  "home": "ESPANHA",
-  "away": "ARGENTINA",
-  "start": "2026-12-07T16:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=Wm3P1fRGvDM"
- },
- {
-  "id": "agenda:sevilla-x-malaga:2026-12-07",
-  "source": "agenda",
-  "home": "SEVILLA",
-  "away": "MÁLAGA",
-  "start": "2026-12-07T19:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=P0d18ewyL34"
- },
- {
   "id": "agenda:flamengo-x-ferroviaria:2026-12-08",
   "source": "agenda",
   "home": "FLAMENGO",
@@ -88,6 +58,18 @@
   "away": "ITÁLIA",
   "start": "2026-12-10T15:00:00+00:00",
   "url": "https://www.youtube.com/watch?v=YqlnlWuI280"
+ },
+ {
+  "id": "oIwW4D5sC40",
+  "title": "AO VIVO: MILAN X SUNDERLAND | EUROPA LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T22:10:46+00:00",
+  "start": "2026-12-10T15:45:11+00:00"
+ },
+ {
+  "id": "qH5t82YSJzQ",
+  "title": "AO VIVO: BRIGHTON X MÔNACO | CONFERENCE LEAGUE 26/27 | 5ª RODADA",
+  "published": "2026-12-10T22:10:49+00:00",
+  "start": "2026-12-10T15:45:26+00:00"
  },
  {
   "id": "agenda:riga-fc-x-atalanta:2026-12-10",
@@ -152,6 +134,12 @@
   "away": "OLYMPIAKOS",
   "start": "2026-12-10T17:30:00+00:00",
   "url": "https://www.youtube.com/watch?v=8iSa-qgJjkE"
+ },
+ {
+  "id": "qbx48SJF_jk",
+  "title": "AO VIVO (SOM AMBIENTE): SINT-TRUIDEN X AJAX | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T21:58:55+00:00",
+  "start": "2026-12-10T19:44:57+00:00"
  },
  {
   "id": "agenda:lyon-x-union-saint-gilloise:2026-12-10",
@@ -234,6 +222,30 @@
   "url": "https://www.youtube.com/watch?v=xom8bZvgtiU"
  },
  {
+  "id": "h8uMo3jvzlI",
+  "title": "AO VIVO: BOURNEMOUTH X VIKTORIA PLZEŇ | EUROPA LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T22:07:35+00:00",
+  "start": "2026-12-10T19:45:00+00:00"
+ },
+ {
+  "id": "xom8bZvgtiU",
+  "title": "AO VIVO (SOM AMBIENTE): BENFICA X OFI | EUROPA LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T21:58:29+00:00",
+  "start": "2026-12-10T19:45:11+00:00"
+ },
+ {
+  "id": "653flSXGzqA",
+  "title": "AO VIVO (SOM AMBIENTE): LYON X UNION SAINT-GILLOISE | EUROPA LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T21:59:25+00:00",
+  "start": "2026-12-10T19:47:28+00:00"
+ },
+ {
+  "id": "D01TB6YXQSk",
+  "title": "AO VIVO (SOM AMBIENTE): REAL SOCIEDAD X TORREENSE | EUROPA LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-10T22:03:01+00:00",
+  "start": "2026-12-10T19:48:30+00:00"
+ },
+ {
   "id": "agenda:sao-paulo-x-palmeiras:2026-12-10",
   "source": "agenda",
   "home": "SÃO PAULO",
@@ -242,11 +254,177 @@
   "url": "https://www.youtube.com/watch?v=lON96YgSWRw"
  },
  {
+  "id": "lON96YgSWRw",
+  "title": "AO VIVO: SÃO PAULO X PALMEIRAS | PAULISTÃO F 2026 | SEMIFINAL",
+  "published": "2026-12-01T21:00:24+00:00",
+  "start": "2026-12-10T21:30:28+00:00"
+ },
+ {
+  "id": "agenda:elche-x-sevilla:2026-12-11",
+  "source": "agenda",
+  "home": "ELCHE",
+  "away": "SEVILLA",
+  "start": "2026-12-11T19:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=cflEEs9rb3g"
+ },
+ {
+  "id": "agenda:auxerre-x-toulouse:2026-12-11",
+  "source": "agenda",
+  "home": "AUXERRE",
+  "away": "TOULOUSE",
+  "start": "2026-12-11T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=q6AAs51Gp7k"
+ },
+ {
+  "id": "agenda:levante-x-deportivo-alaves:2026-12-12",
+  "source": "agenda",
+  "home": "LEVANTE",
+  "away": "DEPORTIVO ALAVÉS",
+  "start": "2026-12-12T12:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=Aozt8JPuIHw"
+ },
+ {
+  "id": "agenda:villarreal-x-rayo-vallecano:2026-12-12",
+  "source": "agenda",
+  "home": "VILLARREAL",
+  "away": "RAYO VALLECANO",
+  "start": "2026-12-12T14:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=rEokyfvPkqw"
+ },
+ {
   "id": "agenda:palmeiras-x-mamelodi:2026-12-12",
   "source": "agenda",
   "home": "PALMEIRAS",
   "away": "MAMELODI",
-  "start": "2026-12-12T17:00:00+00:00",
+  "start": "2026-12-12T15:00:00+00:00",
   "url": "https://www.youtube.com/watch?v=CBJzOIUg92Y"
+ },
+ {
+  "id": "agenda:psg-x-paris-fc:2026-12-12",
+  "source": "agenda",
+  "home": "PSG",
+  "away": "PARIS FC",
+  "start": "2026-12-12T15:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=MC9_rAZko8w"
+ },
+ {
+  "id": "agenda:malaga-x-barcelona:2026-12-12",
+  "source": "agenda",
+  "home": "MÁLAGA",
+  "away": "BARCELONA",
+  "start": "2026-12-12T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=TiLQx1uPEAY"
+ },
+ {
+  "id": "agenda:real-betis-x-racing-club-esp:2026-12-12",
+  "source": "agenda",
+  "home": "REAL BETIS",
+  "away": "RACING CLUB (ESP)",
+  "start": "2026-12-12T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=BhPHDku10bc"
+ },
+ {
+  "id": "agenda:le-havre-x-le-mans:2026-12-12",
+  "source": "agenda",
+  "home": "LE HAVRE",
+  "away": "LE MANS",
+  "start": "2026-12-12T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=vgOoSA_7q98"
+ },
+ {
+  "id": "agenda:nice-x-lens:2026-12-12",
+  "source": "agenda",
+  "home": "NICE",
+  "away": "LENS",
+  "start": "2026-12-12T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=e6eV7DE7g4g"
+ },
+ {
+  "id": "agenda:stade-brestois-x-estac-troyes:2026-12-12",
+  "source": "agenda",
+  "home": "STADE BRESTOIS",
+  "away": "ESTAC TROYES",
+  "start": "2026-12-12T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=-ZS2ujtY0nQ"
+ },
+ {
+  "id": "agenda:angers-x-strasbourg:2026-12-12",
+  "source": "agenda",
+  "home": "ANGERS",
+  "away": "STRASBOURG",
+  "start": "2026-12-12T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=5Cajh1GDnd0"
+ },
+ {
+  "id": "agenda:arsenal-x-bournemouth:2026-12-13",
+  "source": "agenda",
+  "home": "ARSENAL",
+  "away": "BOURNEMOUTH",
+  "start": "2026-12-13T13:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=0jrOQPmZ78o"
+ },
+ {
+  "id": "agenda:fc-lorient-x-lille:2026-12-13",
+  "source": "agenda",
+  "home": "FC LORIENT",
+  "away": "LILLE",
+  "start": "2026-12-13T13:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=WPgZntlHgcg"
+ },
+ {
+  "id": "agenda:rennes-x-monaco:2026-12-13",
+  "source": "agenda",
+  "home": "RENNES",
+  "away": "MÔNACO",
+  "start": "2026-12-13T15:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=xMB8VF_0x8M"
+ },
+ {
+  "id": "agenda:hoffenheim-x-bayern-de-munique:2026-12-13",
+  "source": "agenda",
+  "home": "HOFFENHEIM",
+  "away": "BAYERN DE MUNIQUE",
+  "start": "2026-12-13T15:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=IEiUUF7PodA"
+ },
+ {
+  "id": "agenda:real-sociedad-x-getafe:2026-12-13",
+  "source": "agenda",
+  "home": "REAL SOCIEDAD",
+  "away": "GETAFE",
+  "start": "2026-12-13T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=tvCx35QhU3g"
+ },
+ {
+  "id": "agenda:werder-bremen-x-bayer-leverkusen:2026-12-13",
+  "source": "agenda",
+  "home": "WERDER BREMEN",
+  "away": "BAYER LEVERKUSEN",
+  "start": "2026-12-13T17:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=fKDdOkmJ5GM"
+ },
+ {
+  "id": "agenda:lyon-x-marseille:2026-12-13",
+  "source": "agenda",
+  "home": "LYON",
+  "away": "MARSEILLE",
+  "start": "2026-12-13T19:05:00+00:00",
+  "url": "https://www.youtube.com/watch?v=ZzWzYrwGOUM"
+ },
+ {
+  "id": "agenda:juventus-x-monza:2026-12-14",
+  "source": "agenda",
+  "home": "JUVENTUS",
+  "away": "MONZA",
+  "start": "2026-12-14T19:15:00+00:00",
+  "url": "https://www.youtube.com/watch?v=iHmlQw2RGMU"
+ },
+ {
+  "id": "agenda:espanyol-x-celta:2026-12-14",
+  "source": "agenda",
+  "home": "ESPANYOL",
+  "away": "CELTA",
+  "start": "2026-12-14T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=xWIq9kI9318"
  }
 ]
