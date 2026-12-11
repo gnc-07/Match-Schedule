@@ -404,6 +404,14 @@
   "url": "https://www.youtube.com/watch?v=fKDdOkmJ5GM"
  },
  {
+  "id": "agenda:real-madrid-x-osasuna:2026-12-13",
+  "source": "agenda",
+  "home": "REAL MADRID",
+  "away": "OSASUNA",
+  "start": "2026-12-13T19:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=1WackpmWVlU"
+ },
+ {
   "id": "agenda:lyon-x-marseille:2026-12-13",
   "source": "agenda",
   "home": "LYON",
