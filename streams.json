@@ -1,35 +1,5 @@
 [
  {
-  "id": "agenda:palmeiras-x-toluca:2026-12-09",
-  "source": "agenda",
-  "home": "PALMEIRAS",
-  "away": "TOLUCA",
-  "start": "2026-12-09T17:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=lwnBB9FYKnc"
- },
- {
-  "id": "agenda:rayo-vallecano-x-athletic-club-bilbao:2026-12-09",
-  "source": "agenda",
-  "home": "RAYO VALLECANO",
-  "away": "ATHLETIC CLUB BILBAO",
-  "start": "2026-12-09T18:45:00+00:00",
-  "url": "https://www.youtube.com/watch?v=kg6fXDHklIE"
- },
- {
-  "id": "agenda:fluminense-x-internacional:2026-12-09",
-  "source": "agenda",
-  "home": "FLUMINENSE",
-  "away": "INTERNACIONAL",
-  "start": "2026-12-09T21:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=yph4XbYqzSA"
- },
- {
-  "id": "yph4XbYqzSA",
-  "title": "AO VIVO: FLUMINENSE X INTERNACIONAL | COPINHA F 2026 | SEMIFINAL",
-  "published": "2026-12-07T19:32:35+00:00",
-  "start": "2026-12-09T21:00:00+00:00"
- },
- {
   "id": "agenda:espanha-x-senegal:2026-12-10",
   "source": "agenda",
   "home": "ESPANHA",
@@ -458,6 +428,30 @@
   "away": "CELTA",
   "start": "2026-12-14T19:20:00+00:00",
   "url": "https://www.youtube.com/watch?v=xWIq9kI9318"
+ },
+ {
+  "id": "agenda:kauno-zalgiris-x-freiburg:2026-12-17",
+  "source": "agenda",
+  "home": "KAUNO ŽALGIRIS",
+  "away": "FREIBURG",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=u4tKzOIIdDI"
+ },
+ {
+  "id": "agenda:lugano-x-sint-truiden:2026-12-17",
+  "source": "agenda",
+  "home": "LUGANO",
+  "away": "SINT-TRUIDEN",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=wCMGBivn7aY"
+ },
+ {
+  "id": "agenda:nordsjaelland-x-kups-kuopion-palloseura:2026-12-17",
+  "source": "agenda",
+  "home": "NORDSJAELLAND",
+  "away": "KUPS - KUOPION PALLOSEURA",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=tiHGQ4oSyHw"
  },
  {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
