@@ -56,6 +56,126 @@
   "url": "https://www.youtube.com/watch?v=tiHGQ4oSyHw"
  },
  {
+  "id": "agenda:borac-x-riga-fc:2026-12-17",
+  "source": "agenda",
+  "home": "BORAC",
+  "away": "RIGA FC",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=EZmcIAgptG8"
+ },
+ {
+  "id": "agenda:panathinaikos-x-brighton:2026-12-17",
+  "source": "agenda",
+  "home": "PANATHINAIKOS",
+  "away": "BRIGHTON",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=7CCsIYWNasY"
+ },
+ {
+  "id": "agenda:estrela-vermelha-x-trabzonspor:2026-12-17",
+  "source": "agenda",
+  "home": "ESTRELA VERMELHA",
+  "away": "TRABZONSPOR",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=pDaVOvzMXto"
+ },
+ {
+  "id": "agenda:cska-sofia-x-thun:2026-12-17",
+  "source": "agenda",
+  "home": "CSKA SOFIA",
+  "away": "THUN",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=YyLVvN2kjHg"
+ },
+ {
+  "id": "agenda:braga-x-egnatia:2026-12-17",
+  "source": "agenda",
+  "home": "BRAGA",
+  "away": "EGNATIA",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=jF1cw_27gBA"
+ },
+ {
+  "id": "agenda:twente-x-kairat:2026-12-17",
+  "source": "agenda",
+  "home": "TWENTE",
+  "away": "KAIRAT",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=4yG-bKeN268"
+ },
+ {
+  "id": "agenda:pafos-x-hearts:2026-12-17",
+  "source": "agenda",
+  "home": "PAFOS",
+  "away": "HEARTS",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=fWxZbKPvuo4"
+ },
+ {
+  "id": "agenda:gent-x-brann:2026-12-17",
+  "source": "agenda",
+  "home": "GENT",
+  "away": "BRANN",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=GeiMG8qsOpw"
+ },
+ {
+  "id": "agenda:u-craiova-x-copenhagen:2026-12-17",
+  "source": "agenda",
+  "home": "U CRAIOVA",
+  "away": "COPENHAGEN",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=SNKqvRGqtOM"
+ },
+ {
+  "id": "agenda:midtjylland-x-hajduk-split:2026-12-17",
+  "source": "agenda",
+  "home": "MIDTJYLLAND",
+  "away": "HAJDUK SPLIT",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=OeWs2UIs4Lc"
+ },
+ {
+  "id": "agenda:inter-escaldes-x-agf-fodbold:2026-12-17",
+  "source": "agenda",
+  "home": "INTER ESCALDES",
+  "away": "AGF FODBOLD",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=6iO7gtkglZ8"
+ },
+ {
+  "id": "agenda:jablonec-x-iberia:2026-12-17",
+  "source": "agenda",
+  "home": "JABLONEC",
+  "away": "IBERIA",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=K4qGwNPFSGg"
+ },
+ {
+  "id": "agenda:atalanta-x-mjallby:2026-12-17",
+  "source": "agenda",
+  "home": "ATALANTA",
+  "away": "MJÄLLBY",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=Z7wn3SRpbDo"
+ },
+ {
+  "id": "agenda:ajax-x-getafe:2026-12-17",
+  "source": "agenda",
+  "home": "AJAX",
+  "away": "GETAFE",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=Z88TcN8-cGI"
+ },
+ {
+  "id": "agenda:monaco-x-l-red-imps:2026-12-17",
+  "source": "agenda",
+  "home": "MÔNACO",
+  "away": "L. RED IMPS",
+  "start": "2026-12-17T19:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=sp4PrsoAxQ4"
+ },
+ {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
   "source": "agenda",
   "home": "BRASIL",
