@@ -176,6 +176,14 @@
   "url": "https://www.youtube.com/watch?v=sp4PrsoAxQ4"
  },
  {
+  "id": "agenda:bayern-de-munique-x-werder-bremen:2026-12-18",
+  "source": "agenda",
+  "home": "BAYERN DE MUNIQUE",
+  "away": "WERDER BREMEN",
+  "start": "2026-12-18T18:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=dsJ6fCfLD-4"
+ },
+ {
   "id": "agenda:sevilla-x-racing-club:2026-12-19",
   "source": "agenda",
   "home": "SEVILLA",
@@ -184,12 +192,52 @@
   "url": "https://www.youtube.com/watch?v=HQxAqGdwdVk"
  },
  {
+  "id": "agenda:manchester-city-x-hull-city:2026-12-19",
+  "source": "agenda",
+  "home": "MANCHESTER CITY",
+  "away": "HULL CITY",
+  "start": "2026-12-19T14:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=UkFcbMdkhJI"
+ },
+ {
   "id": "agenda:valencia-x-espanyol:2026-12-19",
   "source": "agenda",
   "home": "VALENCIA",
   "away": "ESPANYOL",
   "start": "2026-12-19T14:35:00+00:00",
   "url": "https://www.youtube.com/watch?v=USVoCdqoeY8"
+ },
+ {
+  "id": "agenda:milan-x-como:2026-12-19",
+  "source": "agenda",
+  "home": "MILAN",
+  "away": "COMO",
+  "start": "2026-12-19T16:15:00+00:00",
+  "url": "https://www.youtube.com/watch?v=GWAR429mAzg"
+ },
+ {
+  "id": "agenda:barcelona-x-real-sociedad:2026-12-19",
+  "source": "agenda",
+  "home": "BARCELONA",
+  "away": "REAL SOCIEDAD",
+  "start": "2026-12-19T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=-5Y00u1rhSI"
+ },
+ {
+  "id": "agenda:rayo-vallecano-x-malaga:2026-12-20",
+  "source": "agenda",
+  "home": "RAYO VALLECANO",
+  "away": "MÁLAGA",
+  "start": "2026-12-20T12:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=xX-rR9rNJ1U"
+ },
+ {
+  "id": "agenda:celta-x-atletico-de-madrid:2026-12-20",
+  "source": "agenda",
+  "home": "CELTA",
+  "away": "ATLÉTICO DE MADRID",
+  "start": "2026-12-20T14:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=lmRm0cAy9ls"
  },
  {
   "id": "agenda:deportivo-alaves-x-elche:2026-12-20",
@@ -214,6 +262,14 @@
   "away": "BORUSSIA MÖNCHENGLADBACH",
   "start": "2026-12-20T17:50:00+00:00",
   "url": "https://www.youtube.com/watch?v=5tTIn4WEpcw"
+ },
+ {
+  "id": "agenda:a-coruna-x-real-madrid:2026-12-20",
+  "source": "agenda",
+  "home": "A CORUÑA",
+  "away": "REAL MADRID",
+  "start": "2026-12-20T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=f5b5V724Y6A"
  },
  {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
