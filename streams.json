@@ -176,6 +176,46 @@
   "url": "https://www.youtube.com/watch?v=sp4PrsoAxQ4"
  },
  {
+  "id": "agenda:sevilla-x-racing-club:2026-12-19",
+  "source": "agenda",
+  "home": "SEVILLA",
+  "away": "RACING CLUB",
+  "start": "2026-12-19T12:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=HQxAqGdwdVk"
+ },
+ {
+  "id": "agenda:valencia-x-espanyol:2026-12-19",
+  "source": "agenda",
+  "home": "VALENCIA",
+  "away": "ESPANYOL",
+  "start": "2026-12-19T14:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=USVoCdqoeY8"
+ },
+ {
+  "id": "agenda:deportivo-alaves-x-elche:2026-12-20",
+  "source": "agenda",
+  "home": "DEPORTIVO ALAVÉS",
+  "away": "ELCHE",
+  "start": "2026-12-20T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=xFAFcCJastM"
+ },
+ {
+  "id": "agenda:getafe-x-levante:2026-12-20",
+  "source": "agenda",
+  "home": "GETAFE",
+  "away": "LEVANTE",
+  "start": "2026-12-20T16:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=wfxyVQ8cTUs"
+ },
+ {
+  "id": "agenda:schalke-x-borussia-monchengladbach:2026-12-20",
+  "source": "agenda",
+  "home": "SCHALKE",
+  "away": "BORUSSIA MÖNCHENGLADBACH",
+  "start": "2026-12-20T17:50:00+00:00",
+  "url": "https://www.youtube.com/watch?v=5tTIn4WEpcw"
+ },
+ {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
   "source": "agenda",
   "home": "BRASIL",
