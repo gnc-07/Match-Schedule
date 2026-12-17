@@ -1,21 +1,5 @@
 [
  {
-  "id": "agenda:juventus-x-monza:2026-12-14",
-  "source": "agenda",
-  "home": "JUVENTUS",
-  "away": "MONZA",
-  "start": "2026-12-14T19:15:00+00:00",
-  "url": "https://www.youtube.com/watch?v=iHmlQw2RGMU"
- },
- {
-  "id": "agenda:espanyol-x-celta:2026-12-14",
-  "source": "agenda",
-  "home": "ESPANYOL",
-  "away": "CELTA",
-  "start": "2026-12-14T19:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=xWIq9kI9318"
- },
- {
   "id": "agenda:psg-x-mamelodi-super-esquenta-da-final-do-mundial-de-clubes:2026-12-16",
   "source": "agenda",
   "home": "PSG",
@@ -30,6 +14,90 @@
   "away": "FERROVIÁRIA",
   "start": "2026-12-16T22:30:00+00:00",
   "url": "https://www.youtube.com/watch?v=4F9Puz_9Dao"
+ },
+ {
+  "id": "YyLVvN2kjHg",
+  "title": "AO VIVO (SOM AMBIENTE): CSKA SOFIA X THUN | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:04:47+00:00",
+  "start": "2026-12-17T19:29:51+00:00"
+ },
+ {
+  "id": "GeiMG8qsOpw",
+  "title": "AO VIVO (SOM AMBIENTE): GENT X BRANN | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:03:39+00:00",
+  "start": "2026-12-17T19:30:04+00:00"
+ },
+ {
+  "id": "OeWs2UIs4Lc",
+  "title": "AO VIVO (SOM AMBIENTE): MIDTJYLLAND X HAJDUK SPLIT | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:02:45+00:00",
+  "start": "2026-12-17T19:30:05+00:00"
+ },
+ {
+  "id": "Z7wn3SRpbDo",
+  "title": "AO VIVO (SOM AMBIENTE) : ATALANTA X MJÄLLBY | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-09T21:00:37+00:00",
+  "start": "2026-12-17T19:30:07+00:00"
+ },
+ {
+  "id": "K4qGwNPFSGg",
+  "title": "AO VIVO (SOM AMBIENTE): JABLONEC X IBERIA | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:00:57+00:00",
+  "start": "2026-12-17T19:30:07+00:00"
+ },
+ {
+  "id": "tiHGQ4oSyHw",
+  "title": "AO VIVO (SOM AMBIENTE): NORDSJAELLAND X KUPS | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:02:57+00:00",
+  "start": "2026-12-17T19:30:12+00:00"
+ },
+ {
+  "id": "jF1cw_27gBA",
+  "title": "AO VIVO (SOM AMBIENTE): BRAGA X EGNATIA | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-09T21:00:44+00:00",
+  "start": "2026-12-17T19:30:12+00:00"
+ },
+ {
+  "id": "u4tKzOIIdDI",
+  "title": "AO VIVO (SOM AMBIENTE): KAUNO ŽALGIRIS X FREIBURG | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:01:23+00:00",
+  "start": "2026-12-17T19:30:13+00:00"
+ },
+ {
+  "id": "wCMGBivn7aY",
+  "title": "AO VIVO (SOM AMBIENTE): LUGANO X SINT-TRUIDEN | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:03:25+00:00",
+  "start": "2026-12-17T19:30:15+00:00"
+ },
+ {
+  "id": "pDaVOvzMXto",
+  "title": "AO VIVO (SOM AMBIENTE): ESTRELA VERMELHA X TRABZONSPOR | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-09T21:00:29+00:00",
+  "start": "2026-12-17T19:30:15+00:00"
+ },
+ {
+  "id": "fWxZbKPvuo4",
+  "title": "AO VIVO (SOM AMBIENTE): PAFOS X HEARTS | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:04:33+00:00",
+  "start": "2026-12-17T19:30:16+00:00"
+ },
+ {
+  "id": "EZmcIAgptG8",
+  "title": "AO VIVO (SOM AMBIENTE): BORAC X RIGA FC | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:03:13+00:00",
+  "start": "2026-12-17T19:31:12+00:00"
+ },
+ {
+  "id": "4yG-bKeN268",
+  "title": "AO VIVO (SOM AMBIENTE): TWENTE X KAIRAT | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:04:21+00:00",
+  "start": "2026-12-17T19:31:31+00:00"
+ },
+ {
+  "id": "6iO7gtkglZ8",
+  "title": "AO VIVO (SOM AMBIENTE): INTER ESCALDES X AGF FODBOLD | CONFERENCE LEAGUE 26/27 | 6ª RODADA",
+  "published": "2026-12-12T12:01:07+00:00",
+  "start": "2026-12-17T19:31:43+00:00"
  },
  {
   "id": "agenda:kauno-zalgiris-x-freiburg:2026-12-17",
@@ -174,6 +242,12 @@
   "away": "L. RED IMPS",
   "start": "2026-12-17T19:45:00+00:00",
   "url": "https://www.youtube.com/watch?v=sp4PrsoAxQ4"
+ },
+ {
+  "id": "5g6A7D7FU6I",
+  "title": "AO VIVO: HANDEBOL | PINHEIROS X CRICIÚMA | FINAL FOUR DA LIGA NACIONAL 2026 | SEMIFINAL FEMININA",
+  "published": "2026-12-09T21:00:51+00:00",
+  "start": "2026-12-17T21:30:21+00:00"
  },
  {
   "id": "agenda:bayern-de-munique-x-werder-bremen:2026-12-18",
