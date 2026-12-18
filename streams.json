@@ -250,6 +250,12 @@
   "start": "2026-12-17T21:30:21+00:00"
  },
  {
+  "id": "8EMRIN2NtEQ",
+  "title": "AO VIVO (SOM AMBIENTE): TÊNIS | FONTES D' AMORIM X DE LA FUENTE | ATP CHALLENGER DE BLUMENAU",
+  "published": "2026-12-18T00:54:12+00:00",
+  "start": "2026-12-18T14:00:00+00:00"
+ },
+ {
   "id": "agenda:bayern-de-munique-x-werder-bremen:2026-12-18",
   "source": "agenda",
   "home": "BAYERN DE MUNIQUE",
@@ -328,6 +334,14 @@
   "away": "LEVANTE",
   "start": "2026-12-20T16:50:00+00:00",
   "url": "https://www.youtube.com/watch?v=wfxyVQ8cTUs"
+ },
+ {
+  "id": "agenda:ferroviaria-x-palmeiras:2026-12-20",
+  "source": "agenda",
+  "home": "FERROVIÁRIA",
+  "away": "PALMEIRAS",
+  "start": "2026-12-20T17:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=t6ZXZpXKKc0"
  },
  {
   "id": "agenda:schalke-x-borussia-monchengladbach:2026-12-20",
