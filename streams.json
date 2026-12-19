@@ -1,13 +1,5 @@
 [
  {
-  "id": "agenda:psg-x-mamelodi-super-esquenta-da-final-do-mundial-de-clubes:2026-12-16",
-  "source": "agenda",
-  "home": "PSG",
-  "away": "MAMELODI! SUPER ESQUENTA DA FINAL DO MUNDIAL DE CLUBES!",
-  "start": "2026-12-16T12:30:00+00:00",
-  "url": "https://www.youtube.com/watch?v=JvNqMqmc7L8"
- },
- {
   "id": "agenda:palmeiras-x-ferroviaria:2026-12-16",
   "source": "agenda",
   "home": "PALMEIRAS",
@@ -272,12 +264,24 @@
   "url": "https://www.youtube.com/watch?v=HQxAqGdwdVk"
  },
  {
+  "id": "HQxAqGdwdVk",
+  "title": "AO VIVO: SEVILLA X RACING CLUB | LALIGA 26/27 | 17ª RODADA",
+  "published": "2026-12-19T15:02:57+00:00",
+  "start": "2026-12-19T12:45:23+00:00"
+ },
+ {
   "id": "agenda:manchester-city-x-hull-city:2026-12-19",
   "source": "agenda",
   "home": "MANCHESTER CITY",
   "away": "HULL CITY",
   "start": "2026-12-19T14:00:00+00:00",
   "url": "https://www.youtube.com/watch?v=UkFcbMdkhJI"
+ },
+ {
+  "id": "UkFcbMdkhJI",
+  "title": "AO VIVO: MANCHESTER CITY X HULL CITY | PREMIER LEAGUE 26/27 | 16ª RODADA",
+  "published": "2026-12-09T12:00:10+00:00",
+  "start": "2026-12-19T14:00:07+00:00"
  },
  {
   "id": "agenda:valencia-x-espanyol:2026-12-19",
@@ -288,12 +292,30 @@
   "url": "https://www.youtube.com/watch?v=USVoCdqoeY8"
  },
  {
+  "id": "USVoCdqoeY8",
+  "title": "AO VIVO: VALENCIA X ESPANYOL | LALIGA 26/27 | 17ª RODADA",
+  "published": "2026-12-10T21:00:19+00:00",
+  "start": "2026-12-19T15:00:25+00:00"
+ },
+ {
+  "id": "r0pQWuPneAo",
+  "title": "AO VIVO: TÊNIS | SANTIAGO DE LA FUENTE X NICOLÁS KICKER | ATP CHALLENGER DE BLUMENAU | SEMIFINAL",
+  "published": "2026-12-16T12:00:16+00:00",
+  "start": "2026-12-19T15:30:08+00:00"
+ },
+ {
   "id": "agenda:milan-x-como:2026-12-19",
   "source": "agenda",
   "home": "MILAN",
   "away": "COMO",
   "start": "2026-12-19T16:15:00+00:00",
   "url": "https://www.youtube.com/watch?v=GWAR429mAzg"
+ },
+ {
+  "id": "GWAR429mAzg",
+  "title": "AO VIVO: MILAN X COMO | SÉRIE A ITALIANA 26/27 | 16ª RODADA",
+  "published": "2026-12-09T12:00:17+00:00",
+  "start": "2026-12-19T16:15:06+00:00"
  },
  {
   "id": "agenda:barcelona-x-real-sociedad:2026-12-19",
