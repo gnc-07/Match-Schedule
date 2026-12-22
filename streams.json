@@ -1,27 +1,5 @@
 [
  {
-  "id": "agenda:sevilla-x-racing-club:2026-12-19",
-  "source": "agenda",
-  "home": "SEVILLA",
-  "away": "RACING CLUB",
-  "start": "2026-12-19T12:20:00+00:00",
-  "url": "https://www.youtube.com/watch?v=HQxAqGdwdVk"
- },
- {
-  "id": "HQxAqGdwdVk",
-  "title": "AO VIVO: SEVILLA X RACING CLUB | LALIGA 26/27 | 17ª RODADA",
-  "published": "2026-12-19T15:02:57+00:00",
-  "start": "2026-12-19T12:45:23+00:00"
- },
- {
-  "id": "agenda:manchester-city-x-hull-city:2026-12-19",
-  "source": "agenda",
-  "home": "MANCHESTER CITY",
-  "away": "HULL CITY",
-  "start": "2026-12-19T14:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=UkFcbMdkhJI"
- },
- {
   "id": "UkFcbMdkhJI",
   "title": "AO VIVO: MANCHESTER CITY X HULL CITY | PREMIER LEAGUE 26/27 | 16ª RODADA",
   "published": "2026-12-09T12:00:10+00:00",
