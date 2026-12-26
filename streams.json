@@ -1,5 +1,13 @@
 [
  {
+  "id": "agenda:crystal-palace-x-arsenal:2026-12-27",
+  "source": "agenda",
+  "home": "CRYSTAL PALACE",
+  "away": "ARSENAL",
+  "start": "2026-12-27T18:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=Mch0LsD22Eg"
+ },
+ {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
   "source": "agenda",
   "home": "BRASIL",
