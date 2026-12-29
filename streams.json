@@ -8,6 +8,118 @@
   "url": "https://www.youtube.com/watch?v=Mch0LsD22Eg"
  },
  {
+  "id": "agenda:chelsea-x-ipswich-town:2026-12-30",
+  "source": "agenda",
+  "home": "CHELSEA",
+  "away": "IPSWICH TOWN",
+  "start": "2026-12-30T19:15:00+00:00",
+  "url": "https://www.youtube.com/watch?v=v2HBrffgNk0"
+ },
+ {
+  "id": "agenda:levante-x-valencia:2027-01-02",
+  "source": "agenda",
+  "home": "LEVANTE",
+  "away": "VALENCIA",
+  "start": "2027-01-02T14:45:00+00:00",
+  "url": "https://www.youtube.com/watch?v=rOK_beTFSjw"
+ },
+ {
+  "id": "agenda:stade-brestois-x-olympique-marseille:2027-01-02",
+  "source": "agenda",
+  "home": "STADE BRESTOIS",
+  "away": "OLYMPIQUE MARSEILLE",
+  "start": "2027-01-02T15:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=BQE8Nv8vReo"
+ },
+ {
+  "id": "agenda:real-sociedad-x-osasuna:2027-01-02",
+  "source": "agenda",
+  "home": "REAL SOCIEDAD",
+  "away": "OSASUNA",
+  "start": "2027-01-02T17:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=j6YVTLNO5fk"
+ },
+ {
+  "id": "agenda:fc-lorient-x-auxerre:2027-01-02",
+  "source": "agenda",
+  "home": "FC LORIENT",
+  "away": "AUXERRE",
+  "start": "2027-01-02T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=L1Ut7LgZo0A"
+ },
+ {
+  "id": "agenda:estac-troyes-x-rennes:2027-01-02",
+  "source": "agenda",
+  "home": "ESTAC TROYES",
+  "away": "RENNES",
+  "start": "2027-01-02T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=65D1M9QU0Ow"
+ },
+ {
+  "id": "agenda:toulouse-x-angers:2027-01-02",
+  "source": "agenda",
+  "home": "TOULOUSE",
+  "away": "ANGERS",
+  "start": "2027-01-02T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=RV1Y8mKkG1Y"
+ },
+ {
+  "id": "agenda:villarreal-x-sevilla:2027-01-03",
+  "source": "agenda",
+  "home": "VILLARREAL",
+  "away": "SEVILLA",
+  "start": "2027-01-03T12:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=H_eBMkw4rh0"
+ },
+ {
+  "id": "agenda:le-mans-x-lyon:2027-01-03",
+  "source": "agenda",
+  "home": "LE MANS",
+  "away": "LYON",
+  "start": "2027-01-03T13:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=RYrG-ByQErQ"
+ },
+ {
+  "id": "agenda:real-madrid-x-getafe:2027-01-03",
+  "source": "agenda",
+  "home": "REAL MADRID",
+  "away": "GETAFE",
+  "start": "2027-01-03T14:15:00+00:00",
+  "url": "https://www.youtube.com/watch?v=5TL7Zpy_Vpk"
+ },
+ {
+  "id": "agenda:lille-x-strasbourg:2027-01-03",
+  "source": "agenda",
+  "home": "LILLE",
+  "away": "STRASBOURG",
+  "start": "2027-01-03T15:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=7JpSc4dBOas"
+ },
+ {
+  "id": "agenda:paris-fc-x-le-havre:2027-01-03",
+  "source": "agenda",
+  "home": "PARIS FC",
+  "away": "LE HAVRE",
+  "start": "2027-01-03T15:35:00+00:00",
+  "url": "https://www.youtube.com/watch?v=v9CzjwP4rlc"
+ },
+ {
+  "id": "agenda:malaga-x-elche:2027-01-03",
+  "source": "agenda",
+  "home": "MÁLAGA",
+  "away": "ELCHE",
+  "start": "2027-01-03T17:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=YVmjzVxTSOY"
+ },
+ {
+  "id": "agenda:lens-x-paris-saint-germain:2027-01-03",
+  "source": "agenda",
+  "home": "LENS",
+  "away": "PARIS SAINT-GERMAIN",
+  "start": "2027-01-03T19:05:00+00:00",
+  "url": "https://www.youtube.com/watch?v=QDMSbHRju2Y"
+ },
+ {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
   "source": "agenda",
   "home": "BRASIL",
