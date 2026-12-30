@@ -1,19 +1,35 @@
 [
  {
-  "id": "agenda:crystal-palace-x-arsenal:2026-12-27",
-  "source": "agenda",
-  "home": "CRYSTAL PALACE",
-  "away": "ARSENAL",
-  "start": "2026-12-27T18:00:00+00:00",
-  "url": "https://www.youtube.com/watch?v=Mch0LsD22Eg"
- },
- {
   "id": "agenda:chelsea-x-ipswich-town:2026-12-30",
   "source": "agenda",
   "home": "CHELSEA",
   "away": "IPSWICH TOWN",
   "start": "2026-12-30T19:15:00+00:00",
   "url": "https://www.youtube.com/watch?v=v2HBrffgNk0"
+ },
+ {
+  "id": "agenda:ipswich-town-x-chelsea:2026-12-30",
+  "source": "agenda",
+  "home": "IPSWICH TOWN",
+  "away": "CHELSEA",
+  "start": "2026-12-30T19:15:00+00:00",
+  "url": "https://www.youtube.com/watch?v=v2HBrffgNk0"
+ },
+ {
+  "id": "agenda:rayo-vallecano-x-atletico-de-madrid:2027-01-02",
+  "source": "agenda",
+  "home": "RAYO VALLECANO",
+  "away": "ATLÉTICO DE MADRID",
+  "start": "2027-01-02T12:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=CgfZ-nivLW0"
+ },
+ {
+  "id": "agenda:arsenal-x-ipswich-town:2027-01-02",
+  "source": "agenda",
+  "home": "ARSENAL",
+  "away": "IPSWICH TOWN",
+  "start": "2027-01-02T14:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=LH4q0yZYHts"
  },
  {
   "id": "agenda:levante-x-valencia:2027-01-02",
@@ -40,6 +56,14 @@
   "url": "https://www.youtube.com/watch?v=j6YVTLNO5fk"
  },
  {
+  "id": "agenda:espanyol-x-barcelona:2027-01-02",
+  "source": "agenda",
+  "home": "ESPANYOL",
+  "away": "BARCELONA",
+  "start": "2027-01-02T19:00:00+00:00",
+  "url": "https://www.youtube.com/watch?v=TCmBPoWcB-o"
+ },
+ {
   "id": "agenda:fc-lorient-x-auxerre:2027-01-02",
   "source": "agenda",
   "home": "FC LORIENT",
@@ -62,6 +86,14 @@
   "away": "ANGERS",
   "start": "2027-01-02T19:20:00+00:00",
   "url": "https://www.youtube.com/watch?v=RV1Y8mKkG1Y"
+ },
+ {
+  "id": "agenda:monaco-x-nice:2027-01-02",
+  "source": "agenda",
+  "home": "MÔNACO",
+  "away": "NICE",
+  "start": "2027-01-02T19:20:00+00:00",
+  "url": "https://www.youtube.com/watch?v=jFvGL8odQTk"
  },
  {
   "id": "agenda:villarreal-x-sevilla:2027-01-03",
@@ -118,6 +150,14 @@
   "away": "PARIS SAINT-GERMAIN",
   "start": "2027-01-03T19:05:00+00:00",
   "url": "https://www.youtube.com/watch?v=QDMSbHRju2Y"
+ },
+ {
+  "id": "agenda:celta-x-a-coruna:2027-01-03",
+  "source": "agenda",
+  "home": "CELTA",
+  "away": "A CORUÑA",
+  "start": "2027-01-03T19:30:00+00:00",
+  "url": "https://www.youtube.com/watch?v=bNcYj9EIikM"
  },
  {
   "id": "agenda:brasil-x-nova-zelandia:2027-06-24",
