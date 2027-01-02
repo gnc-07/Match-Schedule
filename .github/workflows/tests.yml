@@ -1,40 +1,46 @@
-name: Compare the calendar removal
+# Runs the whole test suite (npm test) on GitHub's computers whenever a branch other than main is pushed, so a change
+# is checked in Chromium, Firefox and WebKit (Safari's engine) before it reaches the live site. It publishes nothing
+# and saves nothing to the repository; if a check fails, the pictures the tests took are attached to the run.
+name: Tests
+
 on:
   push:
-    branches: [calendar-review-pictures]
+    branches-ignore: [main]      # main is published by build-and-deploy.yml; test branches before they are merged
+  workflow_dispatch:             # adds a "Run workflow" button in the Actions tab (once this file is on main)
+
 permissions:
-  contents: read
+  contents: read                 # read the code; nothing else
+
+concurrency:                     # a newer push to the same branch replaces a run still going
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  screenshots:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 8987acf85c4f13057ba0ff18c793b199c4d11a5c
-          path: before
-          persist-credentials: false
+          persist-credentials: false   # the tests never push, so no key is left in the checkout
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - name: Compare public fixture examples with identical test data
+      - name: Install the test tools
+        run: npm ci
+      - name: Install Firefox and WebKit (and the system libraries they need)
+        run: npx playwright install --with-deps firefox webkit
+      # Speed (Lighthouse) is left out: GitHub's shared computers vary in speed from run to run, so its
+      # performance score would pass or fail by chance. Run it on your own computer with npm run test:lighthouse.
+      - name: Run the tests
+        run: npm test -- --skip speed
         env:
-          CHROME_PATH: /usr/bin/google-chrome
-        run: |
-          cp tests/compare.mjs tests/filter-demo.mjs before/tests/
-          npx playwright install ffmpeg
-          mkdir pictures
-          (cd before && node tests/compare.mjs ../pictures/before)
-          node tests/compare.mjs pictures/after
-          (cd before && node tests/filter-demo.mjs ../pictures/before)
-          node tests/filter-demo.mjs pictures/after
-      - uses: actions/upload-artifact@v4
+          CHROME_PATH: /usr/bin/google-chrome   # the Chrome that GitHub's Ubuntu machines come with
+      - name: Keep the pictures if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          name: fixture-comparisons
-          path: pictures
+          name: test-screenshots
+          path: screenshots/
           retention-days: 7

@@ -14,7 +14,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["friendlies.json", "nations_league.json", "overrides.json", "build_schedule.py", "cazetv.py", "research.py", "common.py", "index.html", "styles.css", "js/**", "publish_site.py", "fonts/**", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/**", "flags/**", "google*.html", "tests/test_scripts.py", ".github/workflows/**"]
+    paths: ["broadcasters.json", "friendlies.json", "nations_league.json", "overrides.json", "build_schedule.py", "cazetv.py", "research.py", "common.py", "index.html", "styles.css", "js/**", "publish_site.py", "fonts/**", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/**", "flags/**", "google*.html", "tests/test_scripts.py", ".github/workflows/**"]
 
 permissions: {}                  # nothing by default; each job below asks only for what it needs
 
@@ -49,16 +49,20 @@ jobs:
         # quick checks with made-up data (no network); a failure stops the run before anything is published
         run: python -m unittest discover -s tests
 
-      - name: Research missing kick-off times
-        # only on the daily 12:05 run, or a manual run with the box ticked, and only if the key exists
+      - name: Install the research client
         if: env.HAS_RESEARCH_KEY == 'true' && (github.event.schedule == '5 12 * * *' || inputs.research)
+        id: research-client
+        continue-on-error: true
+        run: python -m pip install --quiet anthropic==1.8.0
+
+      - name: Research missing kick-off times
+        # Only the script needs the key. Skip it when setup was skipped or failed.
+        if: steps.research-client.outcome == 'success'
         continue-on-error: true      # a research problem must never stop the site from updating
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RESEARCH_MAX_CALLS: ${{ vars.RESEARCH_MAX_CALLS || '4' }}
-        run: |
-          pip install --quiet anthropic==1.8.0    # a fixed version: a new release is only used once someone updates this line
-          python research.py
+        run: python research.py
 
       - name: Build fixtures.json
         env:
@@ -69,9 +73,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # git gets the push key only for each pull and push, as a one-off setting on its command line (the way
-          # actions/checkout does it), so the key is never written to .git/config for later steps to read
-          auth() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" "$@"; }
+          # Keep the header out of both git's arguments and the saved repository config.
+          auth() {
+            local header
+            header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            GIT_AUTH_HEADER="$header" git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER "$@"
+          }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -N fixtures.json streams.json    # lets git diff see the files even on the very first run

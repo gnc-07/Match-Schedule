@@ -555,7 +555,8 @@ class FakeClaude:
     replies = []
     requests = []
 
-    def __init__(self):
+    def __init__(self, *, max_retries):
+        assert max_retries == 0
         self.messages = self
 
     def create(self, **request):
@@ -568,7 +569,7 @@ class ResearchRun(unittest.TestCase):
     This checks research.py's own logic (reading the reply, the safeguards, merging, saving). It cannot check
     what only the real API can: that the request is accepted and that real replies have this shape."""
 
-    def run_research(self, replies):
+    def run_research(self, replies, limit=1):
         day = (datetime.now(research.HOME_TZ).date() + timedelta(days=5)).isoformat()
         FakeClaude.replies, FakeClaude.requests = list(replies), []
         with tempfile.TemporaryDirectory() as d:
@@ -582,7 +583,7 @@ class ResearchRun(unittest.TestCase):
             try:
                 with mock.patch.dict(sys.modules, {"anthropic": mock.Mock(Anthropic=FakeClaude)}), \
                      mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test"}), \
-                     mock.patch.object(research, "MAX_CALLS", 1), redirect_stdout(io.StringIO()):
+                     mock.patch.object(research, "MAX_CALLS", limit), redirect_stdout(io.StringIO()):
                     research.main()
                 return day, common.load_json("friendlies.json")
             finally:
@@ -612,9 +613,37 @@ class ResearchRun(unittest.TestCase):
     def test_a_paused_turn_is_sent_back_unchanged(self):
         today = date.today().isoformat()
         paused = FakeReply([{"type": "text", "text": "Searching."}], stop="pause_turn")
-        self.run_research([paused, self.reply(today)])
+        self.run_research([paused, self.reply(today)], limit=2)
         again = FakeClaude.requests[1]["messages"]
         self.assertIs(again[-1]["content"], paused.content)                          # the very same objects
+
+    def test_limit_stops_a_continuation_and_discards_partial_results(self):
+        partial = self.reply(date.today().isoformat(), stop="pause_turn")
+        _, friendlies = self.run_research([partial, self.reply(date.today().isoformat())])
+        self.assertEqual(len(FakeClaude.requests), 1)
+        self.assertEqual(len(friendlies), 1)
+        self.assertEqual(len(friendlies[0]["reports"]), 1)
+
+    def test_zero_budget_never_sends_a_request(self):
+        self.run_research([], limit=0)
+        self.assertEqual(FakeClaude.requests, [])
+
+    def test_failed_attempt_consumes_the_last_slot(self):
+        client = mock.Mock()
+        client.messages.create.side_effect = TimeoutError()
+        budget = research.RequestBudget(1)
+        with self.assertRaises(TimeoutError):
+            research.ask(client, "first", budget)
+        with self.assertRaisesRegex(RuntimeError, "request limit"):
+            research.ask(client, "second", budget)
+        client.messages.create.assert_called_once()
+
+    def test_repeated_pauses_do_not_become_a_finished_answer(self):
+        client = mock.Mock()
+        client.messages.create.return_value = self.reply(date.today().isoformat(), stop="pause_turn")
+        with self.assertRaisesRegex(RuntimeError, "incomplete reply"):
+            research.ask(client, "first", research.RequestBudget(8))
+        self.assertEqual(client.messages.create.call_count, 4)
 
 
 class Common(unittest.TestCase):
@@ -1326,6 +1355,9 @@ class SearchAndSharing(unittest.TestCase):
         # would reach visitors only at the next scheduled rebuild
         with open(os.path.join(self.ROOT, ".github", "workflows", "build-and-deploy.yml"), encoding="utf-8") as f:
             paths = json.loads(re.search(r"^\s*paths: (\[.*\])$", f.read(), re.M).group(1))
+        # A change to a hand-edited input must also refresh the generated data immediately.
+        inputs = {"broadcasters.json", "overrides.json"} | {path for path, _ in bs.HAND_KEPT.values()}
+        self.assertFalse(inputs.difference(paths), f"Missing rebuild triggers: {inputs.difference(paths)}")
         for name in publish_site.COPY:
             if name == "fixtures.json":   # written by the workflow itself
                 continue

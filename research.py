@@ -14,7 +14,7 @@ Safeguards
   - "official" is never taken from the model. It is set only when the URL's domain is on
     the OFFICIAL_DOMAINS list below.
   - A time is kept only with a valid IANA time zone; otherwise it becomes a comment.
-  - Spending is capped: at most MAX_CALLS requests per run and MAX_SEARCHES searches each.
+  - Request volume is capped: at most MAX_CALLS requests per run and MAX_SEARCHES searches each.
   - Everything in a reply is treated as untrusted text: wrong types are skipped one by one,
     and names and comments are cut to a sensible length.
 
@@ -118,13 +118,29 @@ FRIENDLY_EXTRA = """- Also look for men's senior international friendlies in the
 # or every report would be dropped as "URL not in search results".)
 SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": MAX_SEARCHES}
 
-def ask(client, prompt):
-    """One request, following 'pause_turn' continuations. Returns (final text, urls seen in search results).
+class RequestBudget:
+    """A single allowance shared by every prompt and continuation in this run."""
+    def __init__(self, limit):
+        self.limit = limit
+        self.used = 0
+
+    def available(self):
+        return self.used < self.limit
+
+    def charge(self):
+        if not self.available():
+            raise RuntimeError("Research request limit reached before the reply was complete")
+        self.used += 1    # a failed attempt still consumes its slot
+
+
+def ask(client, prompt, budget):
+    """One prompt, following 'pause_turn' continuations. Returns (final text, urls seen in search results).
     Only the text after the last search or code step counts as the answer: notes Claude writes between
     steps are not part of the JSON."""
     messages = [{"role": "user", "content": prompt}]
     text, seen = "", set()
     for _ in range(4):
+        budget.charge()
         resp = client.messages.create(model=MODEL, max_tokens=16000, messages=messages, tools=[SEARCH_TOOL])
         data = resp.model_dump()
         u = data.get("usage") or {}
@@ -141,6 +157,8 @@ def ask(client, prompt):
             break
         # the API needs the paused turn back exactly as it came, so the SDK's own objects are sent, not the copy
         messages.append({"role": "assistant", "content": resp.content})
+    else:
+        raise RuntimeError("Research paused too many times, discarding the incomplete reply")
     return text, seen
 
 def parse_json(reply):
@@ -202,22 +220,21 @@ def main():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY not set; skipping research."); return
     import anthropic
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(max_retries=0)  # every attempt must go through the budget
     today = datetime.now(HOME_TZ).date()
     rounds, friendly_gaps = find_gaps(today)
     friendlies = load_json("friendlies.json")
     overrides = load_json("overrides.json", [])
-    calls, changes = 0, []
+    budget, changes = RequestBudget(MAX_CALLS), []
 
-    # 1) friendlies: fill gaps and look for new ones (one request)
-    if calls < MAX_CALLS:
+    # 1) friendlies: fill gaps and look for new ones (one prompt)
+    if budget.available():
         ids = {f"f{i+1}": m for i, m in enumerate(friendly_gaps)}
         listing = "\n".join(f"{k}: {m['home']} v {m['away']}, {m['date']}, {m.get('venue') or ''}" for k, m in ids.items()) or "(none; only look for new friendlies)"
         print(f"Friendlies: {len(ids)} to check, plus discovery")
         try:
             text, seen = ask(client, INSTRUCTIONS.format(today=today, matches=listing,
-                                                        extra=FRIENDLY_EXTRA.format(days=FRIENDLY_WINDOW_DAYS)))
-            calls += 1
+                                                        extra=FRIENDLY_EXTRA.format(days=FRIENDLY_WINDOW_DAYS)), budget)
             reply = parse_json(text)
             for rep in items(reply, "reports"):
                 m = ids.get(rep.get("match")); c = m and clean(rep, seen, today)
@@ -239,16 +256,15 @@ def main():
         except Exception as e:
             print(f"  friendlies research failed: {e}")
 
-    # 2) league rounds with missing or placeholder times (one request per round)
+    # 2) league rounds with missing or placeholder times (one prompt per round)
     for (code, rnd), ms in rounds:
-        if calls >= MAX_CALLS:
-            print(f"Spending cap reached; {code} {rnd} and later rounds wait for the next run."); break
+        if not budget.available():
+            print(f"Request limit reached; {code} {rnd} and later rounds wait for the next run."); break
         ids = {f"m{i+1}": m for i, m in enumerate(ms)}
         listing = "\n".join(f"{k}: {m['comp']} {rnd}, {m['home']} v {m['away']}, listed for {m['date']}" for k, m in ids.items())
         print(f"{code} {rnd}: {len(ids)} matches")
         try:
-            text, seen = ask(client, INSTRUCTIONS.format(today=today, matches=listing, extra=""))
-            calls += 1
+            text, seen = ask(client, INSTRUCTIONS.format(today=today, matches=listing, extra=""), budget)
             for rep in items(parse_json(text), "reports"):
                 m = ids.get(rep.get("match")); c = m and clean(rep, seen, today)
                 if not c: continue
@@ -264,7 +280,7 @@ def main():
 
     save_json("friendlies.json", friendlies)
     save_json("overrides.json", overrides)
-    print(f"{calls} request(s) made; {len(changes)} change(s).")
+    print(f"{budget.used} request(s) attempted; {len(changes)} change(s).")
     for c in changes:
         print("  " + c)
 
