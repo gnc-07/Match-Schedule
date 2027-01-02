@@ -1387,6 +1387,9 @@ class SearchAndSharing(unittest.TestCase):
         # would reach visitors only at the next scheduled rebuild
         with open(os.path.join(self.ROOT, ".github", "workflows", "build-and-deploy.yml"), encoding="utf-8") as f:
             paths = json.loads(re.search(r"^\s*paths: (\[.*\])$", f.read(), re.M).group(1))
+        # A change to a hand-edited input must also refresh the generated data immediately.
+        inputs = {"broadcasters.json", "overrides.json"} | {path for path, _ in bs.HAND_KEPT.values()}
+        self.assertFalse(inputs.difference(paths), f"Missing rebuild triggers: {inputs.difference(paths)}")
         for name in publish_site.COPY:
             if name in ("fixtures.json", "soccer.ics"):   # written by the workflow itself
                 continue
