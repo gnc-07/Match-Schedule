@@ -703,8 +703,7 @@ function render() {
             tags.push('<span class="pill warn">' + esc(T.pUnconfirmed) + "</span>");
           else tags.push('<span class="pill tbc">' + esc(T.pTbc) + "</span>");
         } else if (r.provisional) tags.push('<span class="pill warn">' + esc(T.pProvisional) + "</span>");
-        else if (verifiedTime(r))
-          tags.push('<span class="pill ok">' + ICON.check + esc(T.pVerified) + "</span>");
+        else if (verifiedTime(r)) tags.push('<span class="pill ok">' + ICON.check + esc(T.pVerified) + "</span>");
         // a league match whose sources disagree keeps its feed's time, with the warning (the times are under Sources)
         else if (c && c.status === "conflicting")
           tags.push('<span class="pill warn">' + esc(T.pConflicting) + "</span>");
