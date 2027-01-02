@@ -6,11 +6,15 @@ import path from "node:path";
 import { ROOT } from "./server.mjs";
 
 const data = JSON.parse(readFileSync(path.join(ROOT, "fixtures.json"), "utf8"));
-// the sample match: the first Premier League match with a confirmed time
-export const MATCH = data.matches.find(m => m.code === "EPL" && m.utc);
-// Sample Formula 1 sessions, timed around "now" so they sit near the top of the list: one weekend just
-// finished (pole and podium known), and a sprint weekend still to come (one time verified, one conflicting).
 const hrs = h => new Date(Date.now() + h * 3600e3).toISOString().replace(/\.\d+Z$/, "+00:00");
+// The live scoreboard needs a match without a final score. Real fixtures can finish between two test runs.
+// Like the F1 weekends, keep these test-only matches on the page relative to the test clock.
+function sampleEPL(id, h, home, away) {
+  const utc = hrs(h);
+  return { comp: "Premier League", code: "EPL", round: "Matchday 1", home, away, utc, date: utc.slice(0, 10), uid: "sample-epl-" + id };
+}
+export const MATCH = sampleEPL("live", 1, "Northbridge FC", "Westford United");
+// Sample Formula 1 sessions: one weekend just finished, and a sprint weekend still to come.
 const f1 = (wk, sess, h, extra = {}) => ({ comp: "Formula 1", code: "F1", round: wk, home: "", away: "", date: hrs(h).slice(0, 10), utc: hrs(h),
   venue: wk === "18" ? "Marina Bay Street Circuit, Marina Bay" : "Circuit of the Americas, Austin", uid: `f1|2026|${wk}|${sess}`,
   kind: "f1", sess, gp: wk === "18" ? "Singapore Grand Prix" : "United States Grand Prix", wk: `f1|2026|${wk}`, ...extra });
@@ -146,25 +150,32 @@ const SAMPLE_WK = new Set(F1.map(m => m.wk));
 // Two league matches after the sample one, as the league cross-check writes them (build_schedule.py, cross_check()):
 // one whose sources agree (verified) and one whose sources disagree (the feed's time stays, with the warning). Neither
 // is provisional, as cross_check() never checks a placeholder (fixtures.json from the openfootball backup can flag one).
-const LEAGUE_TIMED = data.matches.filter(m => m.code === "EPL" && m.utc && !m.result && m.uid !== MATCH.uid).slice(0, 2);
+const LEAGUE_TIMED = [
+  sampleEPL("verified", 4, "Eastbrook FC", "Hillford City"),
+  sampleEPL("conflicting", 6, "Lakeside United", "Ashford Town"),
+];
 export const [LEAGUE_OK, LEAGUE_DIFFER] = LEAGUE_TIMED.map(m => m.uid);
 const leagueChecks = {
   [LEAGUE_OK]: { status: "confirmed", basis: "3 independent sources agree",
     sources: [{ source: "football-data.org" }, { source: "openfootball", url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json" },
       { source: "ESPN", url: "https://www.espn.com/soccer/match/_/gameId/900201" }] },
   [LEAGUE_DIFFER]: { status: "conflicting", sources: [{ source: "football-data.org" }, { source: "ESPN", url: "https://www.espn.com/soccer/match/_/gameId/900202" }],
-    reported: [LEAGUE_TIMED[1]?.utc, LEAGUE_TIMED[1] && new Date(Date.parse(LEAGUE_TIMED[1].utc) + 9e6).toISOString().replace(/\.\d+Z$/, "+00:00")] },
+    reported: [LEAGUE_TIMED[1].utc, new Date(Date.parse(LEAGUE_TIMED[1].utc) + 9e6).toISOString().replace(/\.\d+Z$/, "+00:00")] },
 };
 // the verified match also has a CazéTV stream (cazetv.py), so its card shows both buttons
 const WATCH = { url: "https://www.youtube.com/watch?v=aBcDeFgHiJk", kind: "live" };
-const MATCHES = [...data.matches.filter(m => !SAMPLE_WK.has(m.wk) && m.code !== "LIB").map(m => leagueChecks[m.uid] ? { ...m, provisional: false, check: leagueChecks[m.uid], ...(m.uid === LEAGUE_OK ? { watch: WATCH } : {}) } : m), ...F1, ...LIB]
+const MATCHES = [
+  ...data.matches.filter(m => !SAMPLE_WK.has(m.wk) && m.code !== "LIB"),
+  MATCH,
+  ...LEAGUE_TIMED.map(m => ({ ...m, check: leagueChecks[m.uid], ...(m.uid === LEAGUE_OK ? { watch: WATCH } : {}) })),
+  ...F1, ...LIB,
+]
   .sort((a, b) => (a.utc || a.date + "T99") < (b.utc || b.date + "T99") ? -1 : 1);   // in time order, as build_schedule.py writes it
 const dupes = MATCHES.map(m => m.uid).filter((u, i, all) => all.indexOf(u) !== i);
 if (dupes.length) throw new Error(`Sample data has more than one match with the same uid: ${[...new Set(dupes)].map(String).join(", ")}`);
 
 // Presses "Show more" until the sample match's card is in the list, as a visitor would. The list shows about 40
-// matches at first, and in an international break the Nations League and friendlies can push the first Premier
-// League match past them. Works with Playwright and Puppeteer pages alike.
+// matches at first, and a busy day can push a sample past them. Works with Playwright and Puppeteer pages alike.
 export async function showMatch(page, uid = MATCH.uid) {
   const shown = () => page.evaluate(u => !!document.querySelector(`.md-open[data-uid="${CSS.escape(u)}"]`), uid);
   for (let i = 0; i < 5 && !(await shown()); i++) {
