@@ -1,0 +1,44 @@
+name: Compare the calendar removal
+on:
+  workflow_dispatch:
+  push:
+    branches: [calendar-review-pictures]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8987acf85c4f13057ba0ff18c793b199c4d11a5c
+          path: before
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare public fixture examples with a provisional flag in the after example
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          # Use the same historical fixtures and mock service responses in both captures.
+          cp before/fixtures.json fixtures.json
+          cp before/tests/mock-data.mjs tests/mock-data.mjs
+          cp tests/compare.mjs tests/filter-demo.mjs before/tests/
+          npx playwright install ffmpeg
+          mkdir pictures
+          (cd before && node tests/compare.mjs ../pictures/before)
+          node tests/compare.mjs pictures/after
+          (cd before && node tests/filter-demo.mjs ../pictures/before)
+          node tests/filter-demo.mjs pictures/after
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixture-comparisons
+          path: pictures
+          retention-days: 7
