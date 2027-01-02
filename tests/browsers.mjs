@@ -10,7 +10,7 @@
 // large enough, and the page reports no script errors or Content-Security-Policy violations. Then, at phone and laptop
 // width, it uses the site the way a visitor would: theme button, Settings (text size, high contrast, language), league
 // chips, dates, team search, stars, sources, match details (and Escape and Back), the F1 race weekend, the league tables,
-// the Calendar menu and the keyboard. On a monitor, Match details beside the list must close without the list moving.
+// the keyboard. On a monitor, Match details beside the list must close without the list moving.
 // The sample data in mock-data.mjs stands in for ESPN, Jolpica-F1 and Wikidata.
 // A picture of each view is saved in screenshots/browsers/ to compare the browsers by eye.
 //
@@ -284,6 +284,17 @@ const actChecks = [
     must(await differ.locator(".m-time time").count() === 1, "a league match whose sources disagree lost its time");
     must((await differ.locator(".pill.warn").textContent()).trim().length > 0, "a league match whose sources disagree has no warning");
   }],
+  ["verified times filter", async page => {
+    await unfold(page);
+    await page.uncheck("#showtbc");
+    const result = await page.evaluate(([ok, conflict]) => {
+      const ids = filtered().map(r => r.uid);
+      return ids.includes(ok) && !ids.includes(conflict) &&
+        filtered().every(r => r.utc && !r.provisional && r.check?.status === "confirmed");
+    }, [LEAGUE_OK, LEAGUE_DIFFER]);
+    await page.check("#showtbc");
+    must(result, "the time filter must match the verified badge");
+  }],
   ["match card buttons", async page => {
     await showMatch(page, LEAGUE_OK);
     const card = page.locator(`.match:has(.md-open[data-uid="${LEAGUE_OK}"])`);
@@ -419,12 +430,14 @@ const actChecks = [
     await page.click("#ltdlg [data-close]");
     await page.waitForFunction(() => !document.getElementById("ltdlg").open);
   }],
-  ["Calendar menu", async page => {
-    await page.click("#calmenu > summary");
-    must(await page.locator("#calmenu").evaluate(d => d.open), "Calendar did not open");
-    must(/^https?:\/\/.+soccer\.ics$/.test((await page.textContent("#calurl")).trim()), "the calendar link is not a full address");
+  ["header and match actions", async page => {
+    must(await page.locator("#calmenu, a[download], a[href^='webcal:']").count() === 0, "calendar controls remain");
+    await showMatch(page);
+    await page.click(`.md-open[data-uid="${MATCH.uid}"]`);
+    await page.waitForSelector("#md-share");
+    must(await page.locator("#md-ics").count() === 0, "match calendar download remains");
     await page.keyboard.press("Escape");
-    must(!(await page.locator("#calmenu").evaluate(d => d.open)), "Escape did not close Calendar");
+    await page.waitForFunction(() => !document.getElementById("mddlg").open);
   }],
   ["keyboard", async page => {
     // Tab from the top of a freshly loaded page to the theme button, check it shows a focus ring, and use it with Enter

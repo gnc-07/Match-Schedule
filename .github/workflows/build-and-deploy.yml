@@ -60,7 +60,7 @@ jobs:
           pip install --quiet anthropic==1.8.0    # a fixed version: a new release is only used once someone updates this line
           python research.py
 
-      - name: Build fixtures.json and soccer.ics
+      - name: Build fixtures.json
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}   # optional; empty means openfootball is used
         run: python build_schedule.py
@@ -74,9 +74,9 @@ jobs:
           auth() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" "$@"; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -N soccer.ics fixtures.json streams.json    # lets git diff see the files even on the very first run
-          # DTSTAMP and "generated" change on every run, so ignore them when deciding whether anything real changed
-          if git diff --quiet -I '^DTSTAMP:' -I '"generated"' -- soccer.ics fixtures.json streams.json friendlies.json overrides.json; then
+          git add -N fixtures.json streams.json    # lets git diff see the files even on the very first run
+          # "generated" changes on every run, so ignore it when deciding whether anything real changed
+          if git diff --quiet -I '"generated"' -- fixtures.json streams.json friendlies.json overrides.json; then
             echo "No fixture changes."
             # GitHub pauses scheduled workflows after 60 days without repository activity;
             # an empty commit every 45 quiet days keeps the schedule running
@@ -85,14 +85,14 @@ jobs:
               auth pull --rebase && auth push
             fi
           else
-            git add soccer.ics fixtures.json streams.json friendlies.json overrides.json
+            git add fixtures.json streams.json friendlies.json overrides.json
             git commit -m "Update fixtures $(date -u +%Y-%m-%dT%H:%MZ)"
             auth pull --rebase && auth push    # pull first in case you edited a file on GitHub meanwhile
           fi
 
       - name: Collect the files that make up the website
         # one page (index.html with styles.css and js/ inside it, and a fingerprint of each script in its
-        # security policy), plus fixtures.json, soccer.ics, the fonts, sitemap.xml, og-image.png, the manifest, icons and flags; see publish_site.py
+        # security policy), plus fixtures.json, the fonts, sitemap.xml, og-image.png, the manifest, icons and flags; see publish_site.py
         run: python publish_site.py _site
 
       - uses: actions/configure-pages@v5

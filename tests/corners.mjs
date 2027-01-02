@@ -1,6 +1,6 @@
 // Checks that rounded shapes sitting close inside another rounded shape have parallel corners: the inner corner is
 // the outer one less the border and the gap between them (a 10px box with a 1px border and 4px padding holds 5px corners),
-// so the space between the two curves stays even. Covers the list, Settings, Calendar, the League tables window
+// so the space between the two curves stays even. Covers the list, Settings, the League tables window
 // (a league and F1), match details and the F1 race weekend, at 390px, 1280px and 1920px, with and without high contrast.
 // Shapes further in than the outer corner's curve, and fully round shapes inside fully round ones, are left alone.
 // Also checks the outline of the match shown beside the list on monitors: its inner curve parallel to its outer one.
@@ -8,7 +8,7 @@ import puppeteer from "puppeteer-core";
 import { BASE, chromePath, startServer } from "./server.mjs";
 import { F1_WEEKEND, MATCH, mockNetwork } from "./mock-data.mjs";
 
-const states = { list: "", setmenu: "", calmenu: "", tables: "", "tables-f1": "",
+const states = { list: "", setmenu: "", tables: "", "tables-f1": "",
   details: `&match=${encodeURIComponent(MATCH.uid)}`, f1: `&match=${encodeURIComponent(F1_WEEKEND)}` };
 const server = await startServer();
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true,
@@ -25,7 +25,7 @@ try {
       localStorage.setItem("mp.contrast", JSON.stringify(h ? "high" : "normal")); } catch {} }, high);
     await mockNetwork(page);
     await page.goto(`${BASE}?lang=en${q}`, { waitUntil: "networkidle0" });
-    if (state === "setmenu" || state === "calmenu") await page.evaluate(id => { document.getElementById(id).open = true; }, state);
+    if (state === "setmenu") await page.evaluate(id => { document.getElementById(id).open = true; }, state);
     if (state.startsWith("tables")) { await page.click("#tablesbtn"); await page.waitForSelector("#ltbody table"); }
     if (state === "tables-f1") { await page.click('#ltchips [data-code="F1"]'); await page.waitForSelector("#ltbody .f1t"); }
     if (state === "f1") await page.waitForSelector("#wk-champ table");

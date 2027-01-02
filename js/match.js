@@ -214,12 +214,7 @@ function mdActions(r) {
   const L = liveOf(r),
     news = newsHTML(r);
   return (
-    '<div class="md-actions"><button type="button" class="btn" id="md-ics">' +
-    ICON.calAdd +
-    "<span>" +
-    esc(T.addCal) +
-    "</span></button>" +
-    '<button type="button" class="btn" id="md-share">' +
+    '<div class="md-actions"><button type="button" class="btn" id="md-share">' +
     ICON.share +
     "<span>" +
     esc(T.share) +
@@ -242,9 +237,7 @@ function mdActions(r) {
       : "") +
     "</div>" +
     watchHTML(r, L) +
-    '<p class="toast" id="md-toast" role="status"></p><p class="hint">' +
-    esc(T.addCalNote) +
-    "</p>" +
+    '<p class="toast" id="md-toast" role="status"></p>' +
     (news ? '<div class="md-newsbox" id="md-newsbox" hidden>' + news + "</div>" : "") +
     tvHTML(r.code)
   );

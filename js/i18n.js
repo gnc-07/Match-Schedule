@@ -12,21 +12,6 @@ const I18N = {
     done: "Close",
     langLabel: "Language",
     tzLabel: "Show times in",
-    calBtn: "Calendar",
-    calTitle: "Add to your calendar",
-    calText:
-      "Subscribe once. Your calendar keeps every time up to date and reminds you 30 minutes before each confirmed kick-off.",
-    subscribe: "Subscribe",
-    copy: "Copy link",
-    download: "Download .ics",
-    copied: "Link copied. Paste it into your calendar app.",
-    selected: "Link selected. Press Ctrl+C (or Cmd+C) to copy.",
-    calLangNote: "",
-    howTo: "How to subscribe in your app",
-    howProton: "Proton Calendar: Settings, Calendars, Other calendars, Add calendar from URL. Paste the link.",
-    howGoogle: "Google Calendar (web): Other calendars, the plus sign, From URL. Paste the link.",
-    howApple: "Apple Calendar: tap Subscribe on an iPhone or Mac, or File, New Calendar Subscription.",
-    howOutlook: "Outlook: Add calendar, Subscribe from web. Paste the link.",
     liveNow: "Live now",
     liveNote: "Updates every 30 seconds · ESPN",
     liveNoteAlt: "Updates every 30 seconds · ESPN is not answering, so Bundesliga scores come from OpenLigaDB",
@@ -75,7 +60,7 @@ const I18N = {
     // the browser tab and search results: the page's <title> and description in index.html are these English ones
     docTitle: "Matchday Planner: soccer and F1 schedule with verified kick-off times",
     docDesc:
-      "Premier League, La Liga, Bundesliga, Brasileirão, UEFA Nations League and international friendly fixtures, plus every Formula 1 session, with cross-checked kick-off times, live scores and a calendar you can subscribe to. In English and Brazilian Portuguese.",
+      "Premier League, La Liga, Bundesliga, Brasileirão, UEFA Nations League and international friendly fixtures, plus every Formula 1 session, with cross-checked kick-off times and live scores. In English and Brazilian Portuguese.",
     tomorrow: "Tomorrow",
     todayRel: "Today",
     pVerified: "verified",
@@ -113,7 +98,7 @@ const I18N = {
     howTitle: "How it works",
     how1html:
       'League fixtures come from <a href="https://www.football-data.org/" rel="noopener">football-data.org</a> (or <a href="https://github.com/openfootball/football.json" rel="noopener">openfootball</a> if it is unavailable) and are rebuilt four times a day. Each league kick-off time is also checked against openfootball and ESPN, and marked verified when they agree. When that feed lags, and for friendlies, times come from official league and club sites and the press, with every source listed under the match. Copa Libertadores matches come from ESPN, with each time checked against the match listings on Wikipedia.',
-    how3: "Live scores, line-ups, match events and league tables come from ESPN. If ESPN is not answering, Bundesliga scores, goals and table come from OpenLigaDB, and the other tables are worked out from the league results. Stadium maps come from OpenStreetMap and Wikidata. Live scores appear on this site only, not in the calendar.",
+    how3: "Live scores, line-ups, match events and league tables come from ESPN. If ESPN is not answering, Bundesliga scores, goals and table come from OpenLigaDB, and the other tables are worked out from the league results. Stadium maps come from OpenStreetMap and Wikidata.",
     how5: "CazéTV buttons lead to its free YouTube streams, found through its channel and the fan-made agendacazetv.com. Most only play in Brazil.",
     watch: "Watch on CazéTV",
     watchShort: "CazéTV",
@@ -178,8 +163,6 @@ const I18N = {
     mdSrc: "Source: ESPN. Updates every 30 seconds during the match.",
     mdSrcAlt:
       "Source: OpenLigaDB, because ESPN is not answering just now. It lists goals only. Updates every 30 seconds during the match.",
-    addCal: "Add to my calendar",
-    addCalNote: "Saves a one-time copy that will not update if the kick-off time changes.",
     share: "Share",
     newsBtn: "News",
     newsHint: ": news on ESPN, opens in a new tab",
@@ -305,7 +288,7 @@ const I18N = {
     f1TrackAlt:
       "Track diagram: adapted from f1-circuits-svg by Jules Roy (CC BY 4.0), unofficial. North may not be at the top.",
     howF1html:
-      'Formula 1 session times come from <a href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica-F1</a> and are marked verified when <a href="https://openf1.org/" rel="noopener">OpenF1</a> gives the same time. F1 is not in the calendar.',
+      'Formula 1 session times come from <a href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica-F1</a> and are marked verified when <a href="https://openf1.org/" rel="noopener">OpenF1</a> gives the same time.',
     f1Stale: "F1 times could not be refreshed at this update; the ones shown are from an earlier update.",
     grpRegion: "Region",
     grpLook: "Appearance",
@@ -325,22 +308,6 @@ const I18N = {
     done: "Fechar",
     langLabel: "Idioma",
     tzLabel: "Mostrar horários em",
-    calBtn: "Agenda",
-    calTitle: "Adicione à sua agenda",
-    calText:
-      "Assine uma vez. Sua agenda mantém todos os horários atualizados e avisa 30 minutos antes de cada jogo com horário confirmado.",
-    subscribe: "Assinar",
-    copy: "Copiar link",
-    download: "Baixar .ics",
-    copied: "Link copiado. Cole no seu aplicativo de agenda.",
-    selected: "Link selecionado. Pressione Ctrl+C (ou Cmd+C) para copiar.",
-    calLangNote: "Os eventos da agenda aparecem em inglês.",
-    howTo: "Como assinar no seu aplicativo",
-    howProton:
-      "Proton Calendar: Configurações, Calendários, Outros calendários, Adicionar calendário por URL. Cole o link.",
-    howGoogle: "Google Agenda (web): Outras agendas, o sinal de mais, Do URL. Cole o link.",
-    howApple: "Calendário da Apple: toque em Assinar no iPhone ou Mac, ou Arquivo, Nova Assinatura de Calendário.",
-    howOutlook: "Outlook: Adicionar calendário, Assinar da Web. Cole o link.",
     liveNow: "Ao vivo",
     liveNote: "Atualiza a cada 30 segundos · ESPN",
     liveNoteAlt:
@@ -389,7 +356,7 @@ const I18N = {
     srcMore: "(como funciona)",
     docTitle: "Matchday Planner: agenda de futebol e F1 com horários conferidos",
     docDesc:
-      "Jogos do Brasileirão, Premier League, La Liga, Bundesliga, Liga das Nações da UEFA e amistosos de seleções, e todas as sessões da Fórmula 1, com horários conferidos, placares ao vivo e uma agenda para assinar. Em português e inglês.",
+      "Jogos do Brasileirão, Premier League, La Liga, Bundesliga, Liga das Nações da UEFA e amistosos de seleções, e todas as sessões da Fórmula 1, com horários conferidos e placares ao vivo. Em português e inglês.",
     tomorrow: "Amanhã",
     todayRel: "Hoje",
     pVerified: "verificado",
@@ -427,7 +394,7 @@ const I18N = {
     howTitle: "Como funciona",
     how1html:
       'Os jogos das ligas vêm do <a href="https://www.football-data.org/" rel="noopener">football-data.org</a> (ou do <a href="https://github.com/openfootball/football.json" rel="noopener">openfootball</a>, se ele estiver indisponível) e são atualizados quatro vezes por dia. Cada horário das ligas também é conferido no openfootball e na ESPN, e marcado como verificado quando eles concordam. Quando essa fonte atrasa, e nos amistosos, os horários vêm dos sites oficiais de ligas e clubes e da imprensa, com todas as fontes listadas no jogo. Os jogos da Libertadores vêm da ESPN, com cada horário conferido nas listas de jogos da Wikipédia.',
-    how3: "Placares ao vivo, escalações, lances e classificações vêm da ESPN. Se a ESPN não responder, os placares, gols e a classificação da Bundesliga vêm do OpenLigaDB, e as outras classificações são calculadas a partir dos resultados das ligas. Os mapas dos estádios vêm do OpenStreetMap e do Wikidata. Os placares ao vivo aparecem só neste site, não na agenda.",
+    how3: "Placares ao vivo, escalações, lances e classificações vêm da ESPN. Se a ESPN não responder, os placares, gols e a classificação da Bundesliga vêm do OpenLigaDB, e as outras classificações são calculadas a partir dos resultados das ligas. Os mapas dos estádios vêm do OpenStreetMap e do Wikidata.",
     how5: "Os botões da CazéTV levam às transmissões grátis no YouTube, encontradas pelo canal dela e pelo site de fã agendacazetv.com. A maioria só funciona no Brasil.",
     watch: "Assistir na CazéTV",
     watchShort: "CazéTV",
@@ -570,8 +537,6 @@ const I18N = {
     mdSrc: "Fonte: ESPN. Atualiza a cada 30 segundos durante o jogo.",
     mdSrcAlt:
       "Fonte: OpenLigaDB, porque a ESPN não está respondendo agora. Mostra só os gols. Atualiza a cada 30 segundos durante o jogo.",
-    addCal: "Adicionar à minha agenda",
-    addCalNote: "Salva uma cópia única, que não muda se o horário mudar.",
     share: "Compartilhar",
     newsBtn: "Notícias",
     newsHint: ": notícias na ESPN Brasil, abre em uma nova aba",
@@ -724,7 +689,7 @@ const I18N = {
     f1TrackAlt:
       "Desenho do circuito: adaptado de f1-circuits-svg, de Jules Roy (CC BY 4.0), não oficial. O norte pode não estar no alto.",
     howF1html:
-      'Os horários das sessões de Fórmula 1 vêm do <a href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica-F1</a> e são marcados como verificados quando o <a href="https://openf1.org/" rel="noopener">OpenF1</a> informa o mesmo horário. A F1 não entra na agenda.',
+      'Os horários das sessões de Fórmula 1 vêm do <a href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica-F1</a> e são marcados como verificados quando o <a href="https://openf1.org/" rel="noopener">OpenF1</a> informa o mesmo horário.',
     f1Stale: "Os horários da F1 não puderam ser atualizados desta vez; os mostrados são de uma atualização anterior.",
     grpRegion: "Região",
     grpLook: "Aparência",

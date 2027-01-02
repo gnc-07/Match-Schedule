@@ -11,7 +11,7 @@ Notes for the owner: how the project is put together, how to set it up from scra
 | `styles.css` | How the site looks: every colour, size and animation speed. |
 | `js/` | The script that makes the page work, one file per part: `i18n.js` (every sentence, in English and Portuguese), `settings.js` (language, time zone, theme, text size and other choices), `list.js` (the filters and the list of matches), `live.js` (live scores), `match.js` (match details), `race.js` (Formula 1 race weekend), `wide.js` (the layout on wide screens), `tables.js` (the Tables window) and `start.js` (loading the fixtures and keeping an open page up to date). They run in the order `index.html` lists them. |
 | `publish_site.py` | Puts the page back together for visitors, as one file: fast to load, and an old part can never meet a new one. It also writes a fingerprint of the page's scripts into its security policy, so browsers refuse any other script. The workflow runs it before publishing. |
-| `build_schedule.py` | Downloads league fixtures, the Copa Libertadores (ESPN, cross-checked with Wikipedia) and the Formula 1 calendar, applies `overrides.json`, `friendlies.json` and `nations_league.json`, and writes `fixtures.json` (for the site) and `soccer.ics` (for calendar apps; football only). |
+| `build_schedule.py` | Downloads league fixtures, the Copa Libertadores (ESPN, cross-checked with Wikipedia) and the Formula 1 calendar, applies `overrides.json`, `friendlies.json` and `nations_league.json`, and writes `fixtures.json` for the site. |
 | `friendlies.json` | National-team friendlies, with every source report kept. |
 | `nations_league.json` | UEFA Nations League (League A) matches, entered by hand in the same shape as `friendlies.json`, with the group and matchday as `round`. `research.py` does not touch it. Pushing a change to it rebuilds and republishes the site, like the other data files. |
 | `sitemap.xml`, `og-image.png` | For search engines and link previews: the sitemap lists the page's two addresses (English and Portuguese) for Google Search Console, and the picture (1200 x 630 pixels) is what chat apps and social sites show when someone shares a link to the site. See "Being found in search engines" below. |
@@ -60,10 +60,6 @@ If ESPN does not answer, the page falls back on its own. For the Bundesliga, the
 
 9. **Open your site** at `https://gnc-07.github.io/Match-Schedule/`. The deploy job also shows this link.
 
-10. **Subscribe in Proton Calendar** with `https://gnc-07.github.io/Match-Schedule/soccer.ics` (Settings, Calendars, Other calendars, Add calendar from URL). If you subscribed to an earlier feed, remove that calendar so matches do not appear twice.
-
-If you already made a repository from the earlier calendar-only instructions, you can reuse it: delete `.github/workflows/update-calendar.yml` there (otherwise two workflows compete to commit), then do steps 2 to 9.
-
 ## What runs by itself
 
 - **Fixture data** is rebuilt four times a day, and the site republished.
@@ -72,7 +68,7 @@ If you already made a repository from the earlier calendar-only instructions, yo
 - **Bad data never replaces good data:** if a build finds fewer than 20 upcoming league matches, it stops and the last good version of the site stays up. GitHub emails you when a run fails.
 - **The schedule stays switched on:** GitHub pauses scheduled workflows after 60 days without repository activity, so the workflow makes an empty commit after 45 quiet days.
 - **Live scores** need no maintenance; they are fetched by each visitor's browser.
-- **League kick-off times are cross-checked** on every rebuild: each time football-data.org gives as final is compared with openfootball and ESPN's public scoreboard. When two agree the match shows "verified"; when they disagree it keeps football-data.org's time with a "conflicting reports" warning and both times under Sources; when only one source has a time nothing changes. Rounds where every match sits at the same clock time are placeholders (football-data.org marks months of Premier League placeholders as final), so they are not checked. If football-data.org is down and openfootball is the main feed, nothing is cross-checked that run. The Actions log shows, per league, how many matches each source matched.
+- **League kick-off times are cross-checked** on every rebuild: each time football-data.org gives as final is compared with openfootball and ESPN's public scoreboard. When two agree the match shows "verified"; when they disagree it keeps football-data.org's time with a "conflicting reports" warning and both times under Sources; when only one source has a time nothing changes. Rounds where every match sits at the same clock time are placeholders (football-data.org marks months of Premier League placeholders as final), so they are labelled provisional and excluded from verification. If football-data.org is down and openfootball is the main feed, nothing is cross-checked that run. The Actions log shows, per league, how many matches each source matched.
 - **The Copa Libertadores** needs no maintenance and has no file of its own: every rebuild reads the season's matches from ESPN's public scoreboard (one request) and checks each time against the match boxes on English Wikipedia's pages for the season (the knockout page, plus the group stage page until August and the qualifying page until April; Wikipedia's entries cite CONMEBOL's official fixture lists). When both give the same time, the match is verified; when only one does, it shows as "time to be confirmed". The finalists appear by themselves once ESPN names them. Brazilian clubs keep the Brasileirão's spelling of their names, so a starred club's Libertadores matches appear under Your teams too. If ESPN cannot be reached, the matches already published stay up; if Wikipedia cannot be read, the matches still appear, unverified until the next rebuild. The group tables come from ESPN only (like the Nations League's, they have no backup).
 - **Formula 1** needs no maintenance: every session of every race weekend comes from Jolpica-F1 (free, no key), and a time is marked verified when OpenF1 lists the same time. After a race, sprint or qualifying session, the next rebuild adds the winner, podium or pole. Each race also gets its track outline from f1-circuits; a circuit that project has not drawn yet shows a map instead. If Jolpica-F1 cannot be reached, the F1 sessions already published stay up, and F1 problems never stop the football schedule from publishing.
 - **Match details and league tables** need no maintenance either; they are fetched the same way when a visitor opens them.
@@ -164,7 +160,7 @@ cd Match-Schedule
 ```bash
 python3 build_schedule.py
 ```
-Runs the build script with Python 3, exactly as the workflow does, so you can check your edits before publishing. It writes `fixtures.json` and `soccer.ics` in this folder.
+Runs the build script with Python 3, exactly as the workflow does, so you can check your edits before publishing. It writes `fixtures.json` in this folder.
 
 ```bash
 python3 -m http.server 8000
@@ -221,6 +217,6 @@ npx playwright install firefox webkit
 
 ## Test results
 
-Last measured with Lighthouse 12 on a local copy (mobile and desktop, both languages): performance 91 to 100, accessibility 100, SEO 100, best practices 96. The test server compresses the page the way GitHub Pages does, so these scores reflect what visitors actually download. Best practices loses points there only because the test machine could not reach ESPN, which Lighthouse counts as an error. An axe-core scan (WCAG 2.2 AA plus best practices) found no violations in 128 combinations: light and dark themes, both languages, phone, laptop and monitor widths, with the filter sidebar hidden, the Settings and Calendar menus open, the league tables (a league and the F1 championship), the match details, the F1 race weekend, and high contrast.
+Last measured with Lighthouse 12 on a local copy (mobile and desktop, both languages): performance 91 to 100, accessibility 100, SEO 100, best practices 96. The test server compresses the page the way GitHub Pages does, so these scores reflect what visitors actually download. Best practices loses points there only because the test machine could not reach ESPN, which Lighthouse counts as an error. A historical axe-core scan (WCAG 2.2 AA plus best practices) found no violations in 128 combinations before calendar removal: light and dark themes, both languages, phone, laptop and monitor widths, with the filter sidebar hidden, the menus open, the league tables (a league and the F1 championship), the match details, the F1 race weekend, and high contrast.
 
 To add a language, copy the `en` block in the `I18N` table in `js/i18n.js`, translate the values, and add an option to the language list in the Settings menu.

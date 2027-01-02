@@ -65,10 +65,8 @@ const scenes = [
     await click(p, `#list .match:not(.sess) .md-open:not([data-uid="${uid}"])`); await wait(1000);
     await key(p, "Escape"); await wait(800);
   }],
-  ["03-settings-and-calendar", 1280, 800, async p => {
+  ["03-settings", 1280, 800, async p => {
     await click(p, "#setmenu summary"); await wait(1100); await key(p, "Escape"); await wait(500);
-    await click(p, "#calmenu summary"); await wait(900); await click(p, "#calmenu .calpanel details summary"); await wait(1100);
-    await key(p, "Escape"); await wait(700);
   }],
   ["04-phone-sheets", 390, 844, async p => {
     await click(p, "#setmenu summary"); await wait(1200); await p.mouse.click(195, 40); await raise(p); await wait(600);

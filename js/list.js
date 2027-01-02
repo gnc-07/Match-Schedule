@@ -70,7 +70,6 @@ function applyLang() {
     if (typeof v !== "string") return;
     if (k.endsWith("html")) el.innerHTML = v;
     else el.textContent = v;
-    if (k === "calLangNote") el.hidden = !v;
   });
   document.getElementById("q").placeholder = T.searchPh;
   document.getElementById("leagues").setAttribute("aria-label", T.leagues);
@@ -128,34 +127,16 @@ function switchZone() {
   if (MD) paintMatch();
 }
 
-/* ---------- calendar links, built from wherever the site is hosted ---------- */
-const icsURL = new URL("soccer.ics", location.href).href;
-document.getElementById("calurl").textContent = icsURL;
-if (location.protocol === "https:") document.getElementById("sub").href = icsURL.replace(/^https:/, "webcal:");
-const toast = document.getElementById("toast");
-document.getElementById("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(icsURL);
-    toast.textContent = T.copied;
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents(document.getElementById("calurl"));
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    toast.textContent = T.selected;
-  }
-};
-const calmenu = document.getElementById("calmenu"),
-  setmenu = document.getElementById("setmenu"),
-  MENUS = [setmenu, calmenu];
-// on phones the menus open as a sheet over a dimmed page: focus moves into the sheet and Tab stays inside it
+/* ---------- Settings ---------- */
+const setmenu = document.getElementById("setmenu");
+// On phones, focus moves into the sheet and Tab stays inside it.
 const SHEET = matchMedia("(max-width:640px)");
 // Closed, a <details> leaves what it hides unstyled (Chromium), so the browser would never see its opening animation
 // end, and the next opening would not play it: asking for the hidden part's style once it is closed resets it
 const rearm = el => getComputedStyle(el).animationName;
 // a menu closing folds back up into its button (on phones the sheet slides down and the dimmed page fades)
 function foldMenu(m) {
-  const p = m.querySelector(".calpanel");
+  const p = m.querySelector(".settings-panel");
   if (!m.open || p.leaving) return;
   const sheet = SHEET.matches; // a sheet slid up at the longer speed; a menu dropped down at the shorter one
   if (sheet)
@@ -183,50 +164,34 @@ function closeMenu(m, focus) {
   if (focus) m.querySelector("summary").focus();
 }
 const tabbable = m =>
-  [
-    ...m.querySelectorAll(".calpanel a[href],.calpanel button,.calpanel select,.calpanel input,.calpanel summary"),
-  ].filter(
+  [...m.querySelectorAll(".settings-panel button,.settings-panel select,.settings-panel input")].filter(
     el =>
       (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0) &&
       !(el.type === "radio" && !el.checked),
   ); // a radio group is one Tab stop
-MENUS.forEach(m => {
-  // its own button closes it with the same fold; pressed again while folding, it stays open
-  m.querySelector("summary").addEventListener("click", e => {
-    if (!m.open) return;
-    e.preventDefault();
-    const p = m.querySelector(".calpanel");
-    if (!p.leaving) return foldMenu(m);
-    stay(p);
-    undim(m);
-  });
-  m.addEventListener("toggle", () => {
-    if (!m.open) return;
-    MENUS.forEach(o => {
-      if (o !== m) {
-        stay(o.querySelector(".calpanel")); // the other menu is replaced at once, not folded
-        undim(o);
-        o.open = false;
-        rearm(o.querySelector(".calpanel"));
-      }
-    });
-    if (SHEET.matches) m.querySelector(".calpanel").focus();
-  });
+setmenu.querySelector("summary").addEventListener("click", e => {
+  if (!setmenu.open) return;
+  e.preventDefault();
+  const p = setmenu.querySelector(".settings-panel");
+  if (!p.leaving) return foldMenu(setmenu);
+  stay(p);
+  undim(setmenu);
+});
+setmenu.addEventListener("toggle", () => {
+  if (setmenu.open && SHEET.matches) setmenu.querySelector(".settings-panel").focus();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape")
-    MENUS.forEach(m => {
-      if (m.open) closeMenu(m, true);
-    });
-  const m = MENUS.find(x => x.open);
-  if (e.key !== "Tab" || !m || !SHEET.matches) return;
+  const m = setmenu;
+  if (!m.open) return;
+  if (e.key === "Escape") return closeMenu(m, true);
+  if (e.key !== "Tab" || !SHEET.matches) return;
   const t = tabbable(m);
   if (!t.length) return;
   const first = t[0],
     last = t[t.length - 1],
     at = document.activeElement,
-    inside = m.querySelector(".calpanel").contains(at);
-  if (e.shiftKey && (!inside || at === first || at === m.querySelector(".calpanel"))) {
+    inside = m.querySelector(".settings-panel").contains(at);
+  if (e.shiftKey && (!inside || at === first || at === m.querySelector(".settings-panel"))) {
     e.preventDefault();
     last.focus();
   } else if (!e.shiftKey && (!inside || at === last)) {
@@ -236,11 +201,9 @@ document.addEventListener("keydown", e => {
 });
 // a tap on the dimmed page (the menu's own ::before layer) closes the menu and returns focus to its button
 document.addEventListener("click", e => {
-  MENUS.forEach(m => {
-    if (!m.open) return;
-    if (e.target === m) closeMenu(m, true);
-    else if (!m.contains(e.target)) foldMenu(m);
-  });
+  if (!setmenu.open) return;
+  if (e.target === setmenu) closeMenu(setmenu, true);
+  else if (!setmenu.contains(e.target)) foldMenu(setmenu);
 });
 document.getElementById("setdone").onclick = () => closeMenu(setmenu, true);
 function showRepo() {
@@ -440,6 +403,8 @@ function live() {
     return r.when.getTime() + (L && L.state === "post" ? 24 : 2) * 3600e3 > now;
   });
 }
+// Apply the same rule to the checkbox and the verified badge, including when a feed supplies a placeholder.
+const verifiedTime = r => !!r.utc && !r.provisional && r.check?.status === "confirmed";
 function filtered() {
   const terms = q.value
     .split(",")
@@ -464,7 +429,7 @@ function filtered() {
       (!favonly.checked || favs.has(r.home) || favs.has(r.away)) &&
       r.day >= a &&
       r.day <= b &&
-      (tbc.checked || r.utc),
+      (tbc.checked || verifiedTime(r)),
   );
 }
 
@@ -561,9 +526,9 @@ function srcHTML(r) {
     '"' +
     (openSrc.has(k) ? " open" : "") +
     "><summary>" +
-    esc(c.status === "confirmed" ? T.srcVerified(n) : T.srcList(n)) +
+    esc(verifiedTime(r) ? T.srcVerified(n) : T.srcList(n)) +
     '</summary><div class="body">';
-  if (c.status === "confirmed") {
+  if (verifiedTime(r)) {
     const m = /^(\d+) independent/.exec(c.basis || "");
     h += "<span>" + esc(m ? T.basisAgree(+m[1]) : T.basisOfficial) + "</span>";
   }
@@ -738,7 +703,7 @@ function render() {
             tags.push('<span class="pill warn">' + esc(T.pUnconfirmed) + "</span>");
           else tags.push('<span class="pill tbc">' + esc(T.pTbc) + "</span>");
         } else if (r.provisional) tags.push('<span class="pill warn">' + esc(T.pProvisional) + "</span>");
-        else if (c && c.status === "confirmed")
+        else if (verifiedTime(r))
           tags.push('<span class="pill ok">' + ICON.check + esc(T.pVerified) + "</span>");
         // a league match whose sources disagree keeps its feed's time, with the warning (the times are under Sources)
         else if (c && c.status === "conflicting")
@@ -876,13 +841,13 @@ function goals(box, sel, key) {
   });
 }
 const listEl = document.getElementById("list");
-// sources and "How to subscribe" fold away as they unfolded (data-folding turns the arrow back at once)
+// sources fold away as they unfolded (data-folding turns the arrow back at once)
 document.addEventListener("click", e => {
-  const sm = e.target.closest(".srcs>summary,.calpanel details>summary"),
+  const sm = e.target.closest(".srcs>summary"),
     d = sm && sm.parentNode;
   if (!d || !d.open) return;
   e.preventDefault();
-  const body = d.querySelector(":scope>.body,:scope>ol");
+  const body = d.querySelector(":scope>.body");
   if (body.leaving) {
     stay(body); // clicked again while folding: it stays open
     d.removeAttribute("data-folding");
@@ -987,7 +952,7 @@ function f1Tags(r) {
   if (r.top) return '<span class="pill ft">' + esc(T.pDone) + "</span>";
   if (r.when && now >= r.when.getTime()) return "";
   if (!r.utc) t.push('<span class="pill tbc">' + esc(T.pTbc) + "</span>");
-  else if (c && c.status === "confirmed") t.push('<span class="pill ok">' + ICON.check + esc(T.pVerified) + "</span>");
+  else if (verifiedTime(r)) t.push('<span class="pill ok">' + ICON.check + esc(T.pVerified) + "</span>");
   else if (c && c.status === "conflicting") t.push('<span class="pill warn">' + esc(T.pConflicting) + "</span>"); // Jolpica-F1 and OpenF1 disagree
   if (r.when && +fmtH.format(r.when) < 7) t.push('<span class="pill early">' + ICON.moon + esc(T.pEarly) + "</span>");
   return t.join("");

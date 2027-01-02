@@ -15,7 +15,7 @@
 //     never covering the buttons, and the "Updated" line under it cross-fades (it wraps anew);
 //   - the filters hidden or shown, the header stays put and the list keeps its width, so it only slides, in step with
 //     the sidebar (the gap between them stays the same);
-//   - the menus, sources and "How to subscribe" play their opening again when opened a second time;
+//   - Settings and sources play their opening again when opened a second time;
 // and it prints the slowest frame after each click, with animations on and off, with the processor slowed down 4 times
 // the way Lighthouse tests phones (Chromium only; FULLSPEED=1 for normal speed). Those timings vary from run to run,
 // so they are for reading, not a pass or fail; TIMINGS=0 skips them (npm test does, which saves about a minute).
@@ -61,11 +61,8 @@ const cases = [
     await p.click("#list .srcs summary"); await wait(400); await p.click("#list .srcs summary"); }],
   // opened a second time: each plays its opening again
   ["settings-again", 1280, again(p => p.click("#setmenu summary"), p => p.keyboard.press("Escape")), "drop"],
-  ["calendar-again", 1280, again(p => p.click("#calmenu summary"), p => p.click("#calmenu summary")), "drop"],
-  ["sheet-again", 390, again(p => p.click("#calmenu summary"), p => p.keyboard.press("Escape")), "sheet-up"],
+  ["sheet-again", 390, again(p => p.click("#setmenu summary"), p => p.keyboard.press("Escape")), "sheet-up"],
   ["sources-again", 1280, again(srcs, srcs), "drop"],
-  ["howto-again", 1280, async p => { await p.click("#calmenu summary"); await wait(400);
-    await again(p => p.click("#calmenu .calpanel details summary"), p => p.click("#calmenu .calpanel details summary"))(p); }, "drop"],
   // the filter sidebar (laptops): hidden, then shown again
   ["sidebar-hide", 1280, p => p.click("#sidehide")],
   ["sidebar-show", 1280, async p => { await p.click("#sidehide"); await wait(900); await p.click("#sideshow"); }],
@@ -104,8 +101,8 @@ const smooth = [
   ["beside-close", 1920, ["#list", "#mddlg", ...HEADER], async p => { await p.click(`.md-open[data-uid="${uid}"]`); await wait(900); }, p => p.keyboard.press("Escape"), "closing"],
   ["panel-close", 1280, ["#mddlg"], async p => { await p.click(`.md-open[data-uid="${uid}"]`); await wait(900); }, p => p.click("#mddlg [data-close]"), "closing"],
   ["tables-close", 1280, ["#ltdlg"], async p => { await p.click("#tablesbtn"); await wait(900); }, p => p.keyboard.press("Escape"), "closing"],
-  ["sheet-close", 390, ["#setmenu .calpanel"], async p => { await p.click("#setmenu summary"); await wait(900); }, p => p.keyboard.press("Escape"), "closing"],
-  ["menu-close", 1280, ["#setmenu .calpanel"], async p => { await p.click("#setmenu summary"); await wait(900); }, p => p.click("#setmenu summary"), "closing"],
+  ["sheet-close", 390, ["#setmenu .settings-panel"], async p => { await p.click("#setmenu summary"); await wait(900); }, p => p.keyboard.press("Escape"), "closing"],
+  ["menu-close", 1280, ["#setmenu .settings-panel"], async p => { await p.click("#setmenu summary"); await wait(900); }, p => p.click("#setmenu summary"), "closing"],
   ["sidebar-hide", 1280, ["#list", "#filters"], async () => {}, p => p.click("#sidehide"), "closing"],
   ["phone-filters-open", 390, ["#list"], async () => {}, p => p.click("#sideshow")],
   ["phone-filters-close", 390, ["#list", "#filters"], async p => { await p.click("#sideshow"); await wait(900); }, p => p.click("#sideshow"), "closing"],
