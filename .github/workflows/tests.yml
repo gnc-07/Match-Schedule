@@ -26,34 +26,15 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
-          cp tests/compare.mjs before/tests/
+          cp tests/compare.mjs tests/filter-demo.mjs before/tests/
+          npx playwright install ffmpeg
           mkdir pictures
           (cd before && node tests/compare.mjs ../pictures/before)
           node tests/compare.mjs pictures/after
-          npm run format
-          git diff -- js/ index.html
+          (cd before && node tests/filter-demo.mjs ../pictures/before)
+          node tests/filter-demo.mjs pictures/after
       - uses: actions/upload-artifact@v4
         with:
           name: fixture-comparisons
           path: pictures
           retention-days: 7
-  # Only these public, mocked UI captures are returned to the review workspace.
-  pictures:
-    needs: screenshots
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        lang: [en, pt]
-        screen: [fixtures, details, sources]
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: fixture-comparisons
-          path: pictures
-      - name: Return the four matching JPEGs for local comparison
-        run: |
-          for name in pictures/{before,after}-{390,1280}-${{ matrix.lang }}-${{ matrix.screen }}.jpg; do
-            echo "JPEG-START $(basename "$name")"
-            base64 -w 3000 "$name" | sed 's/^/JPEG-PART /'
-            echo "JPEG-END"
-          done

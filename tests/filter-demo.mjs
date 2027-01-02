@@ -1,0 +1,47 @@
+import { chromium } from "playwright";
+import { BASE, chromePath, startServer } from "./server.mjs";
+import { answerFor } from "./mock-data.mjs";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const path = process.argv[2], after = path.endsWith('after');
+const data = JSON.parse(readFileSync("fixtures.json", "utf8"));
+const later = data.matches.find(m => m.uid === "fd-560812");
+if (after) later.provisional = true;
+data.matches = [data.matches[1], later];
+const server = await startServer();
+const browser = await chromium.launch({executablePath: chromePath()});
+try {
+  const viewport = {width:1280,height:1080};
+  const context = await browser.newContext({viewport, colorScheme:"light",recordVideo:{dir:"recordings",size:viewport}});
+  const page = await context.newPage();
+  await page.clock.setFixedTime(new Date("2027-01-01T20:00:00Z"));
+  await page.route("**/*", route => {
+    const u=route.request().url();
+    if (new URL(u).pathname.endsWith("/fixtures.json")) return route.fulfill({json:data});
+    const a = answerFor(u);
+    if (a) return route.fulfill(a);
+    return u.startsWith(BASE) ? route.continue() : route.abort();
+  });
+  await page.goto(BASE+"?lang=en");
+  await page.waitForSelector("#list .match");
+  const count = () => page.locator("#list .match").count();
+  assert.equal(await count(), 2);
+  const box = page.locator("#showtbc");
+  await box.scrollIntoViewIfNeeded();
+  await box.hover();
+  await page.waitForTimeout(1400);
+  await box.uncheck();
+  await page.waitForTimeout(1700);
+  console.log("Matches with unconfirmed times excluded:", await count());
+  assert.equal(await count(), after ? 1 : 2);
+  await box.check();
+  await page.waitForTimeout(1200);
+  assert.equal(await count(), 2);
+  await page.locator("#list .match .md-open").first().click();
+  await page.waitForTimeout(1600);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(700);
+  const video=page.video();
+  await context.close();
+  await video.saveAs(path+"-filter.webm");
+} finally {await browser.close();server.kill();}
