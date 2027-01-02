@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """
 build_schedule.py
-Builds a soccer (and Formula 1) schedule and writes:
-  - fixtures.json  (the merged dataset, used by the web page)
-  - soccer.ics     (iCalendar feed for Proton Calendar or any calendar app)
+Builds the football and Formula 1 schedule in fixtures.json for the web page.
 
 Data sources, in order of preference
   1. football-data.org API (free tier). Used when the environment variable
@@ -19,7 +17,7 @@ Data sources, in order of preference
   4. CONMEBOL Libertadores: every match from ESPN's public scoreboard, each time cross-checked against the
      match boxes on English Wikipedia's pages for the season (both free, no key).
   5. Formula 1: every session from Jolpica-F1, cross-checked against OpenF1 (both free, no key).
-     F1 is left out of soccer.ics. Track outlines for the race weekend panel come from
+     Track outlines for the race weekend panel come from
      bacinger/f1-circuits on GitHub (MIT licence).
 
 Watch links: cazetv.py adds CazéTV's YouTube live-stream link to the matches it
@@ -29,7 +27,7 @@ Examples
   python3 build_schedule.py
   python3 build_schedule.py --teams "Arsenal,Real Madrid,Brazil" --leagues EPL,BRA
 """
-import argparse, json, hashlib, math, os, re, sys, urllib.error, urllib.parse
+import argparse, json, math, os, re, sys, urllib.error, urllib.parse
 from datetime import datetime, date, timedelta, timezone
 from zoneinfo import ZoneInfo
 import cazetv, publish_site
@@ -122,8 +120,7 @@ def from_openfootball(code, name, filename, style, tz, start):
         if m.get("time"):
             local = datetime.fromisoformat(f"{m['date']}T{m['time']}").replace(tzinfo=ZoneInfo(tz))
             utc = local.astimezone(timezone.utc).isoformat()
-        # the feed has no match ids: this key is the one ics() used for these matches before they had a uid, so
-        # calendar entries keep their ids (the page hides a match's "Match details" button when it has no uid)
+        # No provider ID: use the round or date to keep shared match links stable.
         rnd = m.get("round", "")
         r = record(name, code, m["team1"], m["team2"], m["date"], utc, rnd, m.get("ground"),
                    uid=f"{code}|{m['team1']}|{m['team2']}|{rnd or m['date']}")
@@ -186,7 +183,7 @@ def mark_provisional(recs):
 # A kick-off time is CONFIRMED only when an official source (federation, league or club)
 # gives it, or when at least two independent sources agree on the same moment.
 # One report = "unconfirmed"; reports that disagree = "conflicting". Unconfirmed and
-# conflicting matches stay "time TBC" in the calendar, with the reported times listed.
+# conflicting reports retain the proposed times for the source list.
 
 def _utc(date_s, time_s, tz):
     local = datetime.fromisoformat(f"{date_s}T{time_s}").replace(tzinfo=ZoneInfo(tz))
@@ -366,9 +363,9 @@ def cross_check(recs, main, others):
     the match's own time is never changed. Returns how many matches were found in each other
     source (printed by the build, so a source that stops matching shows in the log)."""
     found = {name: 0 for name, _ in others}
-    held = placeholder_rounds([r for r in recs if "result" not in r and not r.get("started")])
+    mark_provisional([r for r in recs if "result" not in r and not r.get("started")])
     for r in recs:
-        if "result" in r or r.get("started") or not r.get("utc") or r["round"] in held:
+        if "result" in r or r.get("started") or not r.get("utc") or r.get("provisional"):
             continue                               # no time, or a placeholder the feed marks as final: nothing to check
         reports = [_report(main, datetime.fromisoformat(r["utc"]))]
         for name, cands in others:
@@ -613,7 +610,7 @@ def previous_lib(start, path="fixtures.json"):
     except Exception:
         return []
     recent = (start - timedelta(days=KEEP_DAYS)).isoformat()
-    # write_fixtures() leaves out an empty venue and note; ics() and the rest expect both keys
+    # write_fixtures() leaves out an empty venue and note; restore both keys for reused matches
     return [{"venue": None, "note": None, **r} for r in old if isinstance(r, dict) and _valid_lib(r) and r["date"] >= recent]
 
 # ---------- Formula 1: every session of every race weekend ----------
@@ -1392,72 +1389,6 @@ def apply_filters(recs, leagues=None, teams=None):
         recs = [r for r in recs if any(x in r["home"].lower() or x in r["away"].lower() for x in t)]
     return recs
 
-# ---------- iCalendar writer (RFC 5545) ----------
-def esc(s):
-    """Text for an iCalendar value: backslash, comma and semicolon escaped, and every kind of line break
-    (a lone carriage return too) written as \\n, so no text from a feed can start a line of its own."""
-    s = s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
-    return s.replace("\r\n", "\\n").replace("\r", "\\n").replace("\n", "\\n")
-
-def fold(line):  # lines longer than 75 bytes must be folded
-    b, out = line.encode(), []
-    while len(b) > 75:
-        cut = 75
-        while (b[cut] & 0xC0) == 0x80: cut -= 1
-        out.append(b[:cut].decode()); b = b" " + b[cut:]
-    out.append(b.decode()); return "\r\n".join(out)
-
-def edmonton(utc_iso):
-    t = datetime.fromisoformat(utc_iso).astimezone(HOME_TZ)
-    return t.strftime("%a %d %b %Y, %I:%M %p ") + t.tzname()   # e.g. "Sat 10 Oct 2026, 05:30 AM MDT"
-
-def ics(recs, alarm_min=30):
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GS//Soccer schedule//EN",
-         "CALSCALE:GREGORIAN", "X-WR-CALNAME:Soccer", "X-WR-TIMEZONE:America/Edmonton"]
-    for r in recs:
-        key = r.get("uid") or f"{r['code']}|{r['home']}|{r['away']}|{r['round'] or r['date']}"
-        uid = hashlib.sha1(key.encode()).hexdigest()
-        summary = f"{r['home']} vs {r['away']} ({r['comp']})"
-        desc = f"{r['comp']} {r['round']}".strip()
-        if r["utc"]:
-            desc += f"\nKick-off: {edmonton(r['utc'])} (Edmonton)"
-        if r["note"]: desc += f"\n{r['note']}"
-        c = r.get("check")
-        if c:
-            if c["status"] == "confirmed":
-                desc += f"\nTime verified: {c['basis']}."
-            elif c.get("reported"):
-                desc += f"\nTime {c['status']}. Reported: " + "; ".join(edmonton(u) for u in c["reported"]) + " (Edmonton)."
-            if c.get("note"): desc += "\n" + c["note"]
-            for src in c["sources"]:
-                if src.get("url"): desc += f"\n- {src['source']}: {src['url']}"
-        if r.get("watch", {}).get("kind") == "planned":
-            desc += f"\nOn CazéTV's schedule; stream link not created yet (YouTube, usually Brazil only): {r['watch']['url']}"
-        elif r.get("watch"):
-            desc += f"\nWatch free on CazéTV (YouTube, Brazil only): {r['watch']['url']}"
-        if r.get("provisional"):
-            summary = "[time provisional] " + summary
-            desc += "\nLeague placeholder time; TV kick-off not announced yet."
-        if not r["utc"]:
-            summary = "[time TBC] " + summary
-            desc += "\nKick-off time not confirmed yet. This event updates when it is."
-        L += ["BEGIN:VEVENT", f"UID:{uid}@soccer-schedule", f"DTSTAMP:{stamp}", f"SUMMARY:{esc(summary)}"]
-        if r["utc"]:
-            s = datetime.fromisoformat(r["utc"]).astimezone(timezone.utc)
-            L += [f"DTSTART:{s:%Y%m%dT%H%M%SZ}", f"DTEND:{s + timedelta(minutes=115):%Y%m%dT%H%M%SZ}"]
-        else:
-            d = date.fromisoformat(r["date"])
-            L += [f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}"]
-        if r["venue"]: L.append(f"LOCATION:{esc(r['venue'])}")
-        L.append(f"DESCRIPTION:{esc(desc)}")
-        if r["utc"] and alarm_min:
-            L += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{esc(summary)}",
-                  f"TRIGGER:-PT{alarm_min}M", "END:VALARM"]
-        L.append("END:VEVENT")
-    L.append("END:VCALENDAR")
-    return "\r\n".join(fold(l) for l in L) + "\r\n"
-
 def write_fixtures(meta, path="fixtures.json"):
     """Compact JSON, one match per line, leaving out empty venue and note fields: about a quarter smaller
     for visitors to download and read, while git (and the workflow's change check) still sees each match,
@@ -1476,7 +1407,6 @@ def main():
     ap.add_argument("--start", default=datetime.now(HOME_TZ).date().isoformat())
     ap.add_argument("--leagues", help="comma list of EPL,LIGA,BUN,BRA,LIB,INTL,UNL,F1")
     ap.add_argument("--teams", help="comma list of team-name fragments")
-    ap.add_argument("--out", default="soccer.ics")
     a = ap.parse_args()
     recs, sources, tables, f1_stale = load_all(date.fromisoformat(a.start))
     league_count = upcoming_league_matches(recs)
@@ -1494,8 +1424,7 @@ def main():
     if f1_stale:
         meta["f1stale"] = True
     write_fixtures(meta)
-    save_text(a.out, ics([r for r in recs if r["code"] != "F1"]), newline="")   # the calendar stays football-only
-    print(f"{len(recs)} matches -> {a.out}")
+    print(f"{len(recs)} matches and sessions -> fixtures.json")
 
 if __name__ == "__main__":
     main()

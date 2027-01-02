@@ -1,6 +1,6 @@
 // A small web server for the tests, so they see the site the way visitors get it from GitHub Pages:
 // the page as publish_site.py puts it together (index.html with styles.css and the js/ files inside it, and its
-// scripts' fingerprints in the security policy), and text files (the page, fixtures.json, the calendar) sent
+// scripts' fingerprints in the security policy), and text files (the page and fixtures.json) sent
 // gzip-compressed, fonts as they are. Without compression Lighthouse would count every byte of the page, which
 // visitors never download. /source.html is index.html as edited, loading styles.css and js/ as separate files
 // (what python3 -m http.server shows), so a test can check that form works too.
@@ -18,7 +18,7 @@ export const PORT = Number(process.env.PORT || 8123);
 export const BASE = `http://localhost:${PORT}/`;
 
 const TYPES = {
-  ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8", ".ics": "text/calendar; charset=utf-8",
+  ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".png": "image/png", ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json", ".webp": "image/webp",

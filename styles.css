@@ -124,8 +124,8 @@ h1{margin:0;font:800 1.7rem/1 "Big Shoulders Display","Arial Narrow",Impact,sans
 .stamp{margin:0;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:22px}
 .stamp b{color:var(--ink-2);font-weight:600}
 
-/* calendar menu */
-.calmenu{position:relative}
+/* Settings menu */
+.settings-menu{position:relative}
 .setpanel{width:min(400px,calc(100vw - 32px))}
 .setpanel .field{gap:4px}
 .setpanel .field>legend{margin-bottom:4px}
@@ -147,22 +147,17 @@ h1{margin:0;font:800 1.7rem/1 "Big Shoulders Display","Arial Narrow",Impact,sans
 .choice span{min-height:44px;display:grid;place-items:center;border-radius:5px;font-weight:600;font-size:15px;color:var(--ink-2);text-align:center;padding:0 4px}
 .choice input:checked+span{background:var(--ink);color:var(--bg)}
 .choice input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-.hint{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .close-x{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 8px 0 10px;margin-right:-6px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font-size:14px;font-weight:600;cursor:pointer}
 .close-x:hover{background:var(--panel-2);color:var(--ink)}
 .close-x svg{width:16px;height:16px}
-.calmenu>summary{list-style:none}
-.calmenu>summary::-webkit-details-marker{display:none}
-.calpanel{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px -18px var(--shadow)}
-.calpanel:focus{outline:none}
-.calpanel h2{margin:0;font:800 1.3rem/1 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em}
-.calpanel p{margin:0;color:var(--muted);font-size:14px}
-.cal-actions{display:flex;flex-wrap:wrap;gap:8px}
-.url{font:500 12px/1.45 "Azeret Mono",ui-monospace,monospace;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;word-break:break-all;color:var(--ink-2)}
+.settings-menu>summary{list-style:none}
+.settings-menu>summary::-webkit-details-marker{display:none}
+.settings-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px -18px var(--shadow)}
+.settings-panel:focus{outline:none}
+.settings-panel h2{margin:0;font:800 1.3rem/1 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em}
 .toast{font-size:14px;color:var(--accent);font-weight:600}
 .toast:empty{display:none}
-.calpanel ol{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
 
 /* ---------- live now ---------- */
 .livebox{background:var(--board);color:var(--on-board);border-radius:16px;overflow:hidden}
@@ -285,12 +280,11 @@ input[type=date]{min-height:44px;background:var(--panel);border:1px solid var(--
 .pill.live{background:var(--live-bg);color:var(--on-live)}
 .pill.ft{background:var(--ink);color:var(--bg)}
 .srcs{font-size:13.5px;color:var(--muted)}
-/* Sections that open (sources, "How to subscribe"): text with a small arrow that flips when open */
-.srcs summary,.calpanel details summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink-2);min-height:32px}
-.calpanel details summary{font-size:14px;min-height:44px}
-.srcs summary::-webkit-details-marker,.calpanel details summary::-webkit-details-marker{display:none}
-.srcs summary::after,.calpanel details summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(0,-2px)}
-.srcs[open]:not([data-folding]) summary::after,.calpanel details[open]:not([data-folding]) summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
+/* Source lists: text with a small arrow that flips when open */
+.srcs summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink-2);min-height:32px}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(0,-2px)}
+.srcs[open]:not([data-folding]) summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
 .srcs .body{margin-top:4px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line-2)}
 .srcs .reported{color:var(--warn-ink);font-weight:600}
 .srcs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -535,7 +529,7 @@ dialog.sheet::backdrop{background:var(--backdrop)}
 .md-tv span{white-space:nowrap}
 .md-top .watch-row{justify-content:center;margin-top:12px}
 .md-top .toast{margin:12px 0 0}
-.md .hint,.md-note{margin:12px 0 0;color:var(--muted);font-size:14px}
+.md-note{margin:12px 0 0;color:var(--muted);font-size:14px}
 .md-card>.md-note:first-child,.map>.md-note{margin:0}
 .md-state{margin:0;text-align:center;color:var(--muted);font-size:14px}
 /* event marks and icons */
@@ -631,7 +625,7 @@ table.lt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numer
   .md-sc{font-size:1.5rem}
   .lu{grid-template-columns:1fr}
   .lt .wdl{display:none}
-  .tools>.btn,.tools>.calmenu>summary.btn{padding:0 8px}
+  .tools>.btn,.tools>.settings-menu>summary.btn{padding:0 8px}
   h1{font-size:1.45rem}
   .day{grid-template-columns:1fr;gap:8px}
   .day-h{position:static}
@@ -648,10 +642,8 @@ table.lt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numer
   .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
   .tools{grid-column:1/-1}
   .themebtn{width:48px;min-height:48px}
-  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  :root[data-size] .tools{grid-template-columns:1fr 1fr}
-  :root[data-size] .tools>#calmenu{grid-column:1/-1}
-  .tools>.calmenu>summary.btn,.tools>.btn{width:100%;min-height:52px;font-size:16px}
+  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tools>.settings-menu>summary.btn,.tools>.btn{width:100%;min-height:52px;font-size:16px}
   .filters{position:static}
   /* the filters fold away behind "Show filters" (the laptop bar's button), so the list comes first; the summary
      beside it says what is shown. data-filters="open" unfolds them (foldFilters, js/wide.js) */
@@ -670,16 +662,16 @@ table.lt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numer
   .m-tags{grid-column:2;justify-content:flex-start}
   .lv-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:12px}
   .lv-row .clk{grid-column:1/-1;justify-self:center}
-  .calmenu{position:static}
+  .settings-menu{position:static}
   .stamp{gap:2px 10px}
   .stamp .src{font-size:12.5px}
   .stamp .src::before{content:"·"/"";margin-right:10px}
   .stamp .src-l{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  /* Settings and Calendar open as a sheet from the bottom of the screen, over a dimmed page */
-  .calmenu[open]::before{content:"";position:fixed;inset:0;z-index:1;background:var(--backdrop)}
-  .calpanel{position:fixed;z-index:2;left:0;right:0;top:auto;bottom:0;width:auto;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+  /* Settings opens as a sheet from the bottom of the screen, over a dimmed page */
+  .settings-menu[open]::before{content:"";position:fixed;inset:0;z-index:1;background:var(--backdrop)}
+  .settings-panel{position:fixed;z-index:2;left:0;right:0;top:auto;bottom:0;width:auto;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
     border-width:1px 0 0;border-radius:18px 18px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px -12px var(--shadow)}
-  body:has(.calmenu[open]){overflow:hidden}
+  body:has(.settings-menu[open]){overflow:hidden}
 }
 /* =========================================================================
    Motion (Settings, Animations). Short, and almost only opacity and transform, which the browser
@@ -709,9 +701,9 @@ table.lt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numer
 dialog.sheet[open]{animation:rise var(--dur-m) var(--ease)}
 dialog.sheet[open]::backdrop{animation:fade var(--dur-m) ease-out}
 dialog.sheet[open]:not(:modal){animation:none}   /* beside the list it slides in by script, in step with the header's buttons (openDialog) */
-/* Settings and Calendar drop down from their button; sources and "How to subscribe" unfold; the small arrow turns */
-.calmenu[open]>.calpanel,.srcs[open] .body,.calpanel details[open]>ol{animation:drop var(--dur-s) var(--ease)}
-.srcs summary::after,.calpanel details summary::after{transition:transform var(--dur-s) var(--ease)}
+/* Settings drops down from its button; sources unfold; the small arrow turns */
+.settings-menu[open]>.settings-panel,.srcs[open] .body{animation:drop var(--dur-s) var(--ease)}
+.srcs summary::after{transition:transform var(--dur-s) var(--ease)}
 /* "Link copied" and the other short messages unfold as they appear */
 .toast{animation:drop var(--dur-s) var(--ease)}
 /* a star just switched on: a short bounce */
@@ -732,9 +724,9 @@ dialog.sheet[open]:not(:modal){animation:none}   /* beside the list it slides in
    (browsers without View Transitions simply switch) */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-m);animation-timing-function:var(--ease)}
 @media (max-width:640px){
-  /* phones: Settings and Calendar slide up from the bottom as a sheet */
-  .calmenu[open]>.calpanel{animation:sheet-up var(--dur-m) var(--ease)}
-  .calmenu[open]::before{animation:fade var(--dur-m) ease-out}
+  /* phones: Settings slides up from the bottom as a sheet */
+  .settings-menu[open]>.settings-panel{animation:sheet-up var(--dur-m) var(--ease)}
+  .settings-menu[open]::before{animation:fade var(--dur-m) ease-out}
 }
 :root[data-theming] *{transition:none!important}
 :root[data-motion="off"] *,:root[data-motion="off"] ::before,:root[data-motion="off"] ::after,:root[data-motion="off"] ::backdrop{animation:none!important;transition:none!important}

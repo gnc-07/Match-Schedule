@@ -71,33 +71,6 @@ class Resolve(unittest.TestCase):
             bs.resolve([{"source": "A"}])
 
 
-class Calendar(unittest.TestCase):
-    def test_escaping_keeps_feed_text_on_one_line(self):
-        self.assertEqual(bs.esc("a,b;c\\d"), "a\\,b\\;c\\\\d")
-        for brk in ("\n", "\r\n", "\r"):
-            self.assertNotIn("\r", bs.esc("x" + brk + "DTSTART:1"))
-            self.assertNotIn("\n", bs.esc("x" + brk + "DTSTART:1"))
-
-    def test_folding_keeps_lines_short_and_characters_whole(self):
-        line = "SUMMARY:" + "Grêmio x São Paulo " * 12
-        folded = bs.fold(line)
-        for part in folded.split("\r\n"):
-            self.assertLessEqual(len(part.encode()), 75)
-        self.assertEqual(folded.replace("\r\n ", ""), line)       # unfolding gives the original back
-
-    def test_ics_file_shape(self):
-        recs = [bs.record("Premier League", "EPL", "Arsenal", "Chelsea", "2026-10-03", "2026-10-03T14:00:00+00:00",
-                          "Matchday 7", "Emirates Stadium, London", uid="t1"),
-                bs.record("Premier League", "EPL", "Spurs", "Fulham", "2026-10-04", None, "Matchday 7", uid="t2")]
-        out = bs.ics(recs)
-        self.assertTrue(out.startswith("BEGIN:VCALENDAR\r\n") and out.endswith("END:VCALENDAR\r\n"))
-        self.assertEqual(out.count("BEGIN:VEVENT"), 2)
-        self.assertIn("DTSTART:20261003T140000Z", out)
-        self.assertIn("DTSTART;VALUE=DATE:20261004", out)
-        self.assertIn("[time TBC]", out)
-        self.assertNotIn("\n", out.replace("\r\n", ""))           # every line ends in CRLF
-
-
 def league(home, away, day, utc=None, rnd="Matchday 7", **extra):
     return {**bs.record("Premier League", "EPL", home, away, day, utc, rnd), **extra}
 
@@ -168,6 +141,7 @@ class LeagueCrossCheck(unittest.TestCase):
         others = [("ESPN", [other(h, a, "2026-12-05", "2026-12-05T15:00:00+00:00") for h, a in teams])]
         bs.cross_check(recs, "football-data.org", others)
         self.assertFalse(any("check" in r for r in recs))
+        self.assertTrue(all(r.get("provisional") for r in recs))
 
     def test_an_openfootball_placeholder_is_not_a_report(self):
         with mock.patch.object(bs, "from_openfootball", return_value=([
@@ -410,9 +384,7 @@ class Libertadores(unittest.TestCase):
             common.save_json(path, {"matches": [good, *bad]})
             self.assertEqual(bs.previous_lib(date(2026, 9, 30), path), [good])
 
-    def test_reused_matches_still_make_a_calendar(self):
-        """fixtures.json leaves out an empty venue and note; matches reused from it (ESPN down) get them back, so the
-        calendar can be written."""
+    def test_reused_matches_restore_optional_fields(self):
         r = bs.record("CONMEBOL Libertadores", "LIB", "Fluminense FC", "SE Palmeiras", "2026-10-15",
                       "2026-10-15T00:30:00+00:00", uid="lib|401")
         with tempfile.TemporaryDirectory() as d:
@@ -420,7 +392,7 @@ class Libertadores(unittest.TestCase):
             bs.write_fixtures({"generated": "2026-10-01T00:00+00:00", "sources": {}, "matches": [r]}, path)
             again = bs.previous_lib(date(2026, 9, 30), path)
         self.assertEqual([(x["venue"], x["note"]) for x in again], [(None, None)])
-        self.assertIn("Fluminense FC", bs.ics(again))
+        self.assertEqual(again[0]["home"], "Fluminense FC")
 
     def test_libertadores_matches_never_count_towards_the_safety_check(self):
         self.assertEqual(bs.upcoming_league_matches([bs.record("CONMEBOL Libertadores", "LIB", "A", "B", "2026-10-15")]), 0)
@@ -480,7 +452,7 @@ class BackupTables(unittest.TestCase):
         self.assertEqual(results, [("A", "B", 2, 1), ("B", "A", 0, 0)])   # old results count for the table
         self.assertEqual([(r["home"], r["away"]) for r in recs], [("A", "C")])   # but only the upcoming match is listed
 
-    def test_openfootball_matches_get_a_uid_that_keeps_calendar_ids(self):
+    def test_openfootball_match_links_use_round_or_date(self):
         feed = {"matches": [
             {"date": "2026-10-03", "time": "15:00", "team1": "A", "team2": "C", "round": "Matchday 7"},
             {"date": "2026-10-04", "team1": "B", "team2": "D"},
@@ -488,10 +460,6 @@ class BackupTables(unittest.TestCase):
         with mock.patch.object(bs, "get_json", return_value=feed):
             recs, _ = bs.from_openfootball("EPL", "Premier League", "en.1.json", "split", "Europe/London", date(2026, 9, 27))
         self.assertEqual([r["uid"] for r in recs], ["EPL|A|C|Matchday 7", "EPL|B|D|2026-10-04"])
-        # the same calendar UID as before these matches had a uid, so subscribers see no duplicate events
-        old = dict(recs[0], uid=None)
-        uid_line = lambda r: next(l for l in bs.ics([r]).splitlines() if l.startswith("UID:"))
-        self.assertEqual(uid_line(recs[0]), uid_line(old))
 
 
     def test_last_seasons_results_are_not_this_seasons_table(self):
@@ -1019,7 +987,7 @@ class PublishSite(unittest.TestCase):
     def test_publish_writes_only_the_site(self):
         with tempfile.TemporaryDirectory() as d:
             self.fake_site(d)
-            for name in ("soccer.ics", "fonts/x.woff2", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/x.png",
+            for name in ("fonts/x.woff2", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/x.png",
                          "flags/LICENSE", "build_schedule.py", "tests/t.py"):
                 os.makedirs(os.path.dirname(os.path.join(d, name)), exist_ok=True)
                 with open(os.path.join(d, name), "w", encoding="utf-8") as f:
@@ -1038,7 +1006,7 @@ class PublishSite(unittest.TestCase):
             found = sorted(os.path.relpath(os.path.join(p, n), os.path.join(d, "_site"))
                            for p, _, names in os.walk(os.path.join(d, "_site")) for n in names)
             self.assertEqual(found, ["fixtures.json", "flags/LICENSE", "flags/de.webp", "fonts/x.woff2", "icons/x.png",
-                                    "index.html", "manifest.webmanifest", "og-image.png", "sitemap.xml", "soccer.ics"])
+                                    "index.html", "manifest.webmanifest", "og-image.png", "sitemap.xml"])
             with self.assertRaises(ValueError):
                 publish_site.publish(d, d)          # never over the source files
 
@@ -1063,7 +1031,7 @@ class PublishSite(unittest.TestCase):
         name = "google1a2b3c4d5e6f7a8b.html"
         with tempfile.TemporaryDirectory() as d:
             self.fake_site(d)
-            for extra in ("soccer.ics", "fonts/x.woff2", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/x.png"):
+            for extra in ("fonts/x.woff2", "sitemap.xml", "og-image.png", "manifest.webmanifest", "icons/x.png"):
                 os.makedirs(os.path.dirname(os.path.join(d, extra)), exist_ok=True)
                 with open(os.path.join(d, extra), "w", encoding="utf-8") as f:
                     f.write("x")
@@ -1391,7 +1359,7 @@ class SearchAndSharing(unittest.TestCase):
         inputs = {"broadcasters.json", "overrides.json"} | {path for path, _ in bs.HAND_KEPT.values()}
         self.assertFalse(inputs.difference(paths), f"Missing rebuild triggers: {inputs.difference(paths)}")
         for name in publish_site.COPY:
-            if name in ("fixtures.json", "soccer.ics"):   # written by the workflow itself
+            if name == "fixtures.json":   # written by the workflow itself
                 continue
             folder = os.path.isdir(os.path.join(self.ROOT, name))
             self.assertIn(name + "/**" if folder else name, paths, f"{name} is published but not in the workflow's paths")

@@ -627,11 +627,10 @@ function openMatch(uid, root) {
   loadMatch();
 }
 function paintActions() {
-  // calendar, share and CazéTV buttons: drawn once, so a live refresh never moves keyboard focus
+  // Share and CazéTV buttons: drawn once, so a live refresh never moves keyboard focus
   const m = MD;
   if (!m) return;
   m.root.querySelector("#md-act").innerHTML = mdActions(m.r);
-  m.root.querySelector("#md-ics").onclick = () => downloadICS(m.r);
   m.root.querySelector("#md-share").onclick = () => shareMatch(m.r);
   // News unfolds the links to each club's ESPN page under the buttons, and folds them away again
   const nb = m.root.querySelector("#md-newsbtn"),
@@ -718,78 +717,6 @@ function announce(m) {
   m.seen = ids;
 }
 
-// one match as a calendar file (a copy: it does not update like the subscription does)
-function downloadICS(r) {
-  const pad = n => String(n).padStart(2, "0");
-  const f = d =>
-    d.getUTCFullYear() +
-    pad(d.getUTCMonth() + 1) +
-    pad(d.getUTCDate()) +
-    "T" +
-    pad(d.getUTCHours()) +
-    pad(d.getUTCMinutes()) +
-    "00Z";
-  const e = s =>
-    String(s)
-      .replace(/\\/g, "\\\\")
-      .replace(/([,;])/g, "\\$1")
-      .replace(/\r\n|\r|\n/g, "\\n");
-  let title = teamName(r.home) + T.vs + teamName(r.away) + " (" + compName(r.comp) + ")";
-  if (!r.when) title = "[" + T.pTbc + "] " + title;
-  const L = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Matchday Planner//EN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VEVENT",
-    "UID:" + r.uid.replace(/[^\w.-]+/g, "-") + "@matchday-planner",
-    "DTSTAMP:" + f(new Date()),
-  ];
-  if (r.when) L.push("DTSTART:" + f(r.when), "DTEND:" + f(new Date(r.when.getTime() + 115 * 60e3)));
-  else
-    L.push(
-      "DTSTART;VALUE=DATE:" + r.date.replace(/-/g, ""),
-      "DTEND;VALUE=DATE:" + addDays(r.date, 1).replace(/-/g, ""),
-    );
-  L.push("SUMMARY:" + e(title));
-  if (r.venue) L.push("LOCATION:" + e(r.venue));
-  L.push(
-    "DESCRIPTION:" +
-      e([compName(r.comp), r.round ? T.round(r.round) : ""].filter(Boolean).join(" · ") + "\n" + shareURL(r)),
-    "URL:" + shareURL(r),
-  );
-  if (r.when) L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e(title), "TRIGGER:-PT30M", "END:VALARM");
-  L.push("END:VEVENT", "END:VCALENDAR");
-  const enc = new TextEncoder(),
-    fold = line => {
-      // lines over 75 bytes continue on the next line after a space
-      const out = [];
-      let cur = "";
-      for (const ch of line) {
-        if (enc.encode(cur + ch).length > (out.length ? 74 : 75)) {
-          out.push(cur);
-          cur = "";
-        }
-        cur += ch;
-      }
-      out.push(cur);
-      return out.join("\r\n ");
-    };
-  const blob = new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download =
-    (r.home + "-" + r.away)
-      .normalize("NFD")
-      .replace(/[^\w]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .toLowerCase() + ".ics";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
 const shareMatch = r => shareLink(shareURL(r), teamName(r.home) + T.vs + teamName(r.away));
 // the phone's own Share sheet where there is one; otherwise the link is copied (or shown, if copying is not allowed)
 async function shareLink(url, text) {
@@ -1035,11 +962,11 @@ addEventListener("popstate", () => {
   });
 });
 // Escape closes the details beside the list too (only a panel over the page closes by itself). Checked before the
-// menus' own Escape handler runs, so closing Settings or Calendar leaves the details open.
+// Settings Escape handler runs, so closing Settings leaves the details open.
 document.addEventListener(
   "keydown",
   e => {
-    if (e.key !== "Escape" || !mddlg.open || mddlg.matches(":modal") || ltdlg.open || MENUS.some(m => m.open)) return;
+    if (e.key !== "Escape" || !mddlg.open || mddlg.matches(":modal") || ltdlg.open || setmenu.open) return;
     if (e.target.matches && e.target.matches("input,select") && !mddlg.contains(e.target)) return; // Escape in the search box clears the search
     shut(mddlg);
   },

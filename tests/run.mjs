@@ -25,7 +25,7 @@ const GROUPS = [
     steps: [["Python scripts", "python3", ["-m", "unittest", "discover", "-s", "tests"]]] },
   { name: "security", what: "hostile data from the feeds never runs in the page or becomes a link; only the page's own scripts may run",
     steps: [["hostile data", ...node("security.mjs")]] },
-  { name: "accessibility", what: "axe-core WCAG 2.2 AA in 128 combinations of theme, language, width and open window",
+  { name: "accessibility", what: "axe-core WCAG 2.2 AA across combinations of theme, language, width and open window",
     steps: [["axe-core", ...node("axe.mjs")]] },
   { name: "design", what: "nested rounded corners stay parallel; on wide screens nothing covers the footer",
     steps: [["rounded corners", ...node("corners.mjs")], ["footer clear", ...node("layout.mjs")]] },

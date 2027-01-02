@@ -111,7 +111,7 @@ try {
       for (const el of document.querySelectorAll("*"))
         for (const a of el.attributes) if (/^on/i.test(a.name)) out.push("event-handler attribute " + a.name + " on <" + el.tagName.toLowerCase() + ">");
       for (const a of document.querySelectorAll("a[href]"))
-        if (!/^(https?|webcal):|^\?|^#|^soccer\.ics$/.test(a.getAttribute("href"))) out.push("unsafe link " + a.getAttribute("href").slice(0, 60));
+        if (!/^https?:|^\?|^#/.test(a.getAttribute("href"))) out.push("unsafe link " + a.getAttribute("href").slice(0, 60));
       for (const s of document.querySelectorAll("script")) if (s.textContent.includes("__xss")) out.push("script element from data");
       if (document.querySelector('#md-map img[src*="NaN"]')) out.push("map drawn from bad coordinates");
       if ([...document.querySelectorAll("details.srcs li")].some(li => !li.textContent.trim())) out.push("empty source entry");
